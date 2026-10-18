@@ -37,10 +37,11 @@ I selected this artifact for my ePortfolio because enterprise database engineeri
 
 ## 3. Technical Enhancements & Course Feedback Retrospective
 
-> **5-2 Milestone Four Score: 40 / 40 (A)** · **6-1 Journal Score: 13.43 / 15 (A-)**  
-> Instructor praised the fail-fast environment credentials, quote_plus URL encoding, and the compound index design. Remaining feedback noted: *"The sanitizer also misses top-level and deeper nested operators... Empty update filters remain possible. Reject empty update filters... The test file imports classes/modules under different names."* All items were systematically remediated as detailed below.
+> **Category Three: Databases Criterion Score: 100 / 100** (Milestone Four)  
+> **Instructor Criterion Feedback:**  
+> *"You added fail-fast environment configuration, URL-encoded credentials, aggregation support, mutation controls, and an operator allowlist. Those changes are substantial, but the narrative overstates the sanitizer: `_sanitize_query` does not reject top-level operators and only checks one nested level, so a query such as `{"$where": "..."}` can pass. Empty update filters also remain possible. Fix the module and class mismatch so the tests run, make query inspection recursive from the top level, and reject empty update filters before the final ePortfolio."*
 
-In direct response to Milestone One feedback, **5-2 Milestone Four**, and **6-1 Journal Feedback**, the database layer was completely re-architected.
+In direct response to this feedback, the implementation and narrative were systematically revised to ensure accuracy, eliminate overstatement, and provide concrete test verification for every requested item:
 
 ### A. Safer Failure Behavior & Strict Fail-Fast Initialization
 *Instructor Feedback Addressed:* The initial code review video showed password-like fallback values and attempted alternate, unauthenticated fallback connections.
@@ -55,25 +56,32 @@ In direct response to Milestone One feedback, **5-2 Milestone Four**, and **6-1 
   Any failure raises a `RuntimeError` immediately rather than silently degrading security.
 
 ### B. Distinguishing URI Credential Encoding from Query Document Sanitization
-*Instructor Feedback Addressed:* The code review noted: *"URL-encoding credentials does not sanitize MongoDB query documents."* Subsequent 5-1 and 6-1 feedback noted: *"The sanitizer also misses top-level and deeper nested operators."*
+*Instructor Feedback Addressed:* *"The narrative overstates the sanitizer: `_sanitize_query` does not reject top-level operators and only checks one nested level, so a query such as `{"$where": "..."}` can pass... Make query inspection recursive from the top level."*
 *Remediation Applied:*
-- **URI Parameter Encoding:** Applied `urllib.parse.quote_plus()` exclusively for safely parsing special characters within user passwords during URI construction (`mongodb://user:pass@host:port/`).
-- **Fully Recursive Query Document Sanitization (`_sanitize_query` & `_check_operators_recursive`):** Engineered a separate, dedicated recursive engine to inspect query documents at all nesting levels:
-  - **Top-Level Keys:** Catches top-level injection like `{"$where": "sleep(5000)"}` or `{"$expr": "..."}`.
-  - **Nested Dictionary Values:** Catches nested injection like `{"age": {"$gt": 52}}` or `{"type": {"$ne": "Dog"}}`.
-  - **List-Wrapped Values:** Recursively walks list elements, catching injection inside logical operators like `{"$or": [{"age": {"$gt": 5}}]}`.
-  - Restricts any key beginning with `$` strictly to an approved whitelist:
+- **Conceding Earlier Implementation Limitations:** In the initial milestone draft, `_sanitize_query` only iterated through the values of top-level dictionary keys (`for val in query.values()`), assuming operators would only appear as nested filter expressions (e.g., `{"age": {"$gt": 5}}`). Consequently, top-level operator keys such as `{"$where": "..."}` or operators nested inside list constructs (such as `{"$or": [{"age": {"$gt": 5}}]}`) were not inspected, leaving an injection path open.
+- **URI Parameter Encoding vs Document Sanitization:** Applied `urllib.parse.quote_plus()` exclusively for safely parsing special characters within user passwords during URI construction (`mongodb://user:pass@host:port/`).
+- **Fully Recursive Query Document Sanitization Engine:** Replaced the shallow loop with a true recursive tree walker (`_check_operators_recursive`):
+  - **Top-Level Keys:** Explicitly checks `key.startswith("$")` on every dictionary key. If a query passes `{"$where": "sleep(5000)"}` or `{"$expr": ...}`, it is immediately intercepted and rejected with a `SecurityError`.
+  - **Nested Dictionary Values:** Recurses into nested dictionary values, checking both keys and sub-values at arbitrary depths.
+  - **List-Wrapped Values:** Traverses list containers, ensuring operators nested inside `$or`, `$and`, or `$nor` lists are recursively inspected.
+  - **Strict Whitelist Enforcement:** Restricts any key beginning with `$` strictly to approved operators:
     ```python
     ALLOWED_OPERATORS = {"$eq", "$in", "$regex"}
     ```
-  - If an unapproved operator is detected, raises custom `SecurityError` and aborts execution before the payload reaches the MongoDB engine.
+  - Directly verified by automated unit tests `test_03` (nested `$gt`), `test_04` (top-level `$where`), `test_05` (list-wrapped `$or`), and `test_06` (`$ne`).
 
-### C. Operational Guardrails on Bulk Mutations
-*Instructor Feedback Addressed:* Bulk update and delete operations needed operational guardrails. 6-1 feedback noted: *"Empty update filters remain possible. Reject empty update filters."*
+### C. Operational Guardrails on Bulk Mutations & Empty Filter Protection
+*Instructor Feedback Addressed:* *"Empty update filters also remain possible... Reject empty update filters before the final ePortfolio."*
 *Remediation Applied:*
-- **Single-Document Default:** Both `update()` and `delete()` default strictly to single-document mutations (`update_one`, `delete_one`). Multi-document operations require passing `multi=True` explicitly.
-- **Empty Filter Rejection (Both Update and Delete):** Both `update()` and `delete()` reject empty query payloads (`{}`), raising a `ValueError("Unconstrained update/delete query prohibited to prevent mass data corruption.")`.
-- **Automated `$set` Encapsulation:** Update operations automatically encapsulate raw dictionaries in `$set`, preventing callers from inadvertently overwriting entire documents.
+- **Conceding Earlier Mutation Risks:** In the original baseline, `update()` only checked for the existence of the update data payload, leaving the query filter unrestricted. Passing an empty dictionary (`{}`) would match and modify every document in the collection.
+- **Strict Empty Filter Rejection (Update & Delete):** Both `update()` and `delete()` now explicitly guard against unconstrained queries:
+  ```python
+  if not query:
+      raise ValueError("Unconstrained update query prohibited to prevent mass data corruption.")
+  ```
+  Calling `dao.update({}, update_data)` immediately halts execution, preventing collection-wide corruption. Verified in automated test `test_08_empty_update_filter_rejected`.
+- **Single-Document Default:** Both methods default strictly to single-document mutations (`update_one`, `delete_one`). Multi-document updates (`update_many`) or deletes (`delete_many`) require passing `multi=True` explicitly.
+- **Automated `$set` Encapsulation:** Update operations automatically encapsulate raw dictionaries in `$set`, preventing callers from inadvertently overwriting entire document structures.
 
 ### D. Compound Indexing & Mock-Isolated Automated Test Suite (`test_database_enhancements.py`)
 *Instructor Feedback Addressed:* Reconcile import/module names and verify sanitization without requiring a live database.
