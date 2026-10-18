@@ -1,17 +1,19 @@
 """
 ===============================================================================
 Artifact: Verification, Index Profiling & Security Test Suite
-File: test_database_enhancements.py
+Module: test_database_enhancements.py
 Author: Jacob Allen Yancey
-Course: CS 499 Capstone - Milestone Four (Databases)
+Course: CS 499 Computer Science Capstone (Databases Enhancement)
 
-Remediates instructor feedback (5-1 Journal, 5-2 Milestone Four, 6-1 Journal):
-  1. Import mismatch fixed: imports from 'Enhanced_CRUD_Python_Module', class AnimalShelterDAO.
-  2. Sanitization tests are mock-isolated — no live MongoDB required to test security logic.
-  3. Top-level operator injection tests added (e.g., {"$where": "..."}).
-  4. Recursively nested operator tests added (e.g., {"$or": [{"age": {"$gt": 5}}]}).
-  5. Empty update filter rejection test added.
-  6. Live connection tests (index profiling) remain for environments with MongoDB available.
+Test Suite Scope & Design:
+  1. Mock-Isolated Security Testing: Validates fail-fast credentials, recursive
+     query sanitization, and unconstrained update/delete filter rejection
+     without requiring a live database daemon.
+  2. Recursive Injection Protection: Verifies interception of top-level operators
+     ({"$where": ...}), nested filters ({"$gt": ...}), and list constructs ({"$or": [...]}).
+  3. Operational Guardrails: Verifies rejection of empty update and delete queries.
+  4. Live Index Profiling: Measures B-Tree compound index utilization (IXSCAN)
+     via .explain("executionStats") when a MongoDB instance is available.
 ===============================================================================
 """
 
@@ -102,8 +104,7 @@ class TestSecurityAndValidation(unittest.TestCase):
 
     def test_04_sanitizer_blocks_top_level_operator(self):
         """
-        Verifies that top-level operator injection (e.g., $where) is caught.
-        Remediates 5-1/6-1 feedback: 'sanitizer misses top-level operators'.
+        Verifies that top-level operator injection (e.g., $where) is intercepted and rejected.
         """
         malicious_query = {"$where": "sleep(5000)"}
         with self.assertRaises(SecurityError) as ctx:
@@ -113,9 +114,7 @@ class TestSecurityAndValidation(unittest.TestCase):
 
     def test_05_sanitizer_blocks_deeply_nested_operator(self):
         """
-        Verifies that operators nested inside list-valued keys ($or/$and pattern)
-        are caught recursively.
-        Remediates 5-1/6-1 feedback: 'sanitizer misses deeper nested operators'.
+        Verifies that operators nested inside list-valued keys ($or/$and) are intercepted recursively.
         """
         malicious_query = {"$or": [{"age_upon_outcome_in_weeks": {"$gt": 5}}]}
         with self.assertRaises(SecurityError) as ctx:
@@ -151,8 +150,7 @@ class TestSecurityAndValidation(unittest.TestCase):
 
     def test_08_empty_update_filter_rejected(self):
         """
-        Verifies that an empty query dict passed to update() raises ValueError.
-        Remediates 5-1/6-1 feedback: 'empty update filters remain possible'.
+        Verifies that calling update() with an empty query dictionary raises ValueError.
         """
         with self.assertRaises(ValueError) as ctx:
             self.dao.update({}, {"name": "Updated"})

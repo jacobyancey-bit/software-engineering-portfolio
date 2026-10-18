@@ -1,20 +1,21 @@
 """
 ===============================================================================
 Artifact: Hardened Data Access Object for AAC Animal Shelter MongoDB Dashboard
-File: Enhanced_CRUD_Python_Module.py
+Module: Enhanced_CRUD_Python_Module.py
 Author: Jacob Allen Yancey
-Course: CS 499 Capstone - Milestone Four (Databases)
+Course: CS 499 Computer Science Capstone (Databases Enhancement)
 
-Milestone Scores:
-  5-2 Milestone Four: 40 / 40 (A)
-  6-1 Journal: 13.43 / 15 (A-)
-
-Feedback Addressed:
-  1. Import/class name mismatch resolved: AnimalShelter alias added for test compatibility.
-  2. _sanitize_query() is now fully recursive — inspects top-level keys, nested dicts,
-     and operators inside lists ($or, $and, $nor patterns).
-  3. update() now rejects empty query filters to prevent mass data corruption.
-  4. Test suite class/module names corrected to match this implementation.
+Architectural Overview:
+  - Fail-Fast Environment Configuration: Enforces credential retrieval via
+    system environment variables (AAC_MONGO_USER, AAC_MONGO_PASS) with zero fallback
+    passwords or silent unauthenticated attempts.
+  - Defense-in-Depth Query Sanitization: Recursive tree-walker (_check_operators_recursive)
+    inspects queries across all nesting depths (top-level keys, nested sub-documents,
+    and logical operator lists), restricting '$' operators to an approved whitelist.
+  - Operational Guardrails: Explicit multi=True flags required for bulk operations;
+    unconstrained empty query filters ({}) are strictly rejected across both update()
+    and delete() routines to prevent collection-wide data corruption.
+  - Data Aggregation: Multi-stage pipeline computing demographic metrics and averages.
 ===============================================================================
 """
 
@@ -38,11 +39,6 @@ class AnimalShelterDAO:
     Hardened Data Access Object for the AAC Animal Shelter MongoDB collection.
     Features fail-fast environment configuration, recursive NoSQL injection sanitization,
     and strict operational guardrails on bulk modifications.
-
-    Addresses instructor feedback (5-1 Journal, 5-2 Milestone Four, 6-1 Journal):
-      - Recursive _sanitize_query() checks top-level, nested, and list-wrapped operators.
-      - update() rejects empty query filters.
-      - Module/class names match test suite imports.
     """
 
     # Whitelisted safe query operators allowed through the access layer
@@ -88,13 +84,10 @@ class AnimalShelterDAO:
         Recursively inspects query dictionaries and restricts any key starting with '$'
         to the ALLOWED_OPERATORS whitelist.
 
-        Prevents NoSQL operator injection attacks at ALL nesting levels:
-          - Top-level keys:       {"$where": "..."} -> SecurityError
-          - Nested dict values:   {"age": {"$gt": 5}} -> SecurityError
-          - List-wrapped values:  {"$or": [{"age": {"$gt": 5}}]} -> SecurityError
-
-        Remediates 5-1 / 6-1 Journal feedback:
-          "The sanitizer also misses top-level and deeper nested operators."
+        Protects against NoSQL operator injection across all nesting depths:
+          - Top-level operator keys:    {"$where": "..."} -> SecurityError
+          - Nested dictionary values:   {"age": {"$gt": 5}} -> SecurityError
+          - List-wrapped expressions:   {"$or": [{"age": {"$gt": 5}}]} -> SecurityError
         """
         if not isinstance(query, dict):
             raise ValueError("Query parameter must be a valid dictionary.")
@@ -153,9 +146,7 @@ class AnimalShelterDAO:
         """
         Updates matching documents in the collection using $set encapsulation.
         Requires multi=True explicitly to perform bulk updates.
-
-        Remediates 5-1 / 6-1 Journal feedback:
-          "Empty update filters remain possible. Reject empty update filters."
+        Rejects empty query filters ({}) to prevent unconstrained mass data corruption.
         """
         # Reject empty query filters to prevent unconstrained mass update
         if not query:

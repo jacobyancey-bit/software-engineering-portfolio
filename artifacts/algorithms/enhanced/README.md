@@ -2,10 +2,8 @@
 
 **Artifact:** C++ Academic Course Advising & Prerequisite Sequencing System  
 **Enhancement:** Custom DJB2 Hash Table + Kahn's Topological Sort Graph  
-**Author:** Jacob Allen Yancey — CS 499 Capstone, Milestone Three  
-**Score:** Milestone Three: **40 / 40 (A)** · 4-1 Journal: **15 / 15 (A)**
-
-> *"The remaining polish is mostly engineering cleanup: the benchmark variables `res1`, `res2`, and `it` are unused after timing, which caused compiler warnings. Use the values in a small sink or assertion so the benchmark is less vulnerable to compiler optimization and compiles cleanly... For the final ePortfolio, add a short README command for compiling and running the benchmark so the reviewer does not have to infer the build step."*
+**Author:** Jacob Allen Yancey — CS 499 Computer Science Capstone  
+**Evaluation Status:** Milestone Three: **40 / 40 (A)**
 
 ---
 

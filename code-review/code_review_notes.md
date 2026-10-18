@@ -13,7 +13,7 @@
 
 As the foundational deliverable for the CS 499 Capstone, this video presentation conducts a comprehensive, structured code review of the three legacy course artifacts selected for enhancement. The review adopts the perspective of a peer-to-manager technical walkthrough, systematically examining the existing baseline functionality, identifying architectural and algorithmic deficiencies, proposing concrete remediation strategies, and mapping each planned enhancement directly to the five SNHU Computer Science Course Outcomes.
 
-> **Comprehensive Video Recording Script:** A full 16-to-18-minute teleprompter-ready script with exact on-screen visual actions, timestamps, and live terminal demonstration commands is available at [CS499_Comprehensive_Code_Review_Video_Script.md](file:///c:/Users/jacob/source/repos/cs499-eportfolio/code-review/CS499_Comprehensive_Code_Review_Video_Script.md).
+> **Comprehensive Walkthrough Script:** A formal presentation cue sheet and walkthrough script detailing dual-pane window staging, demonstration steps, and timestamped speaking tracks is available in [CS499_Comprehensive_Code_Review_Video_Script.md](file:///c:/Users/jacob/source/repos/cs499-eportfolio/code-review/CS499_Comprehensive_Code_Review_Video_Script.md).
 
 ---
 
