@@ -76,6 +76,17 @@ public class EnhancedCRUDServiceTest {
         assertTrue(ex.getMessage().contains("Customer with ID '1' already exists"));
     }
 
+    // 5. NULL / BLANK ID TEST (Create)
+    @Test
+    @DisplayName("Null ID: Should throw IllegalArgumentException when creating customer with blank ID")
+    public void testCreateCustomerNullIdThrowsException() {
+        Customer nullIdCustomer = new Customer(null, "Frank Null", "frank@example.com");
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+            service.createCustomer(nullIdCustomer);
+        });
+        assertTrue(ex.getMessage().contains("Customer ID must not be null or blank"));
+    }
+
     // 5. UPDATE TEST
     @Test
     @DisplayName("Update: Should update existing customer details")

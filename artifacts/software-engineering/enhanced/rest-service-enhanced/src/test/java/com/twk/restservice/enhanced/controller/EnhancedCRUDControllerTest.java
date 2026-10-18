@@ -175,6 +175,23 @@ public class EnhancedCRUDControllerTest {
         verify(customerService, never()).createCustomer(any(Customer.class));
     }
 
+    // 12. INVALID CUSTOMER DATA - Blank ID (HTTP 400 Bad Request)
+    @Test
+    @DisplayName("Invalid Data: POST /api/v2/customers - Should return HTTP 400 Bad Request for blank id")
+    public void testCreateCustomerBlankId() throws Exception {
+        // Pass a blank string for id — @NotBlank on Customer.id should trigger HTTP 400
+        Customer blankIdCustomer = new Customer("", "Eve Adams", "eve@example.com");
+
+        mockMvc.perform(post("/api/v2/customers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(blankIdCustomer)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status", is(400)))
+                .andExpect(jsonPath("$.fieldErrors.id", notNullValue()));
+
+        verify(customerService, never()).createCustomer(any(Customer.class));
+    }
+
     // 8. UPDATE SUCCESS (HTTP 200 OK)
     @Test
     @DisplayName("Update: PUT /api/v2/customers/{id} - Should update customer and return HTTP 200")

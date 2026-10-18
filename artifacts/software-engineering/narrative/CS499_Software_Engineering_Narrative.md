@@ -43,7 +43,9 @@ Modern enterprise software engineering requires far more than basic algorithmic 
 
 ## 3. Technical Enhancements & Course Feedback Retrospective
 
-In direct response to Milestone One code review feedback and subsequent **3-1 Journal Instructor Feedback** (*"add validation and tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data"*), the enhancement was systematically deepened across the model, service, controller, and automated test layers.
+> **Milestone Two Score: 100 / 100** — Instructor praised the controller-service-model decoupled architecture and confirmed the enhanced app builds and the Spring context test passes. Remaining requirements called for full CRUD behavioral tests (not just context load) and defensive input validation (null/blank IDs, email shape, duplicate IDs with HTTP 400/409 responses). All items were addressed iteratively through the 3-1 Journal and subsequent milestone feedback cycles.
+
+In direct response to Milestone One code review feedback, **Milestone Two Instructor Feedback** (*"add controller or service tests for create, read, update, delete, missing ID handling, and invalid customer data; add validation for null/duplicate IDs and email shape returning 400/409"*), and **3-1 Journal Feedback** (*"add validation and tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data"*), the enhancement was systematically deepened across the model, service, controller, and automated test layers.
 
 ### A. Layered Architecture & Separation of Concerns
 The monolithic classes were refactored into distinct architectural tiers:
@@ -60,35 +62,38 @@ The monolithic classes were refactored into distinct architectural tiers:
   - `@NotBlank` and `@Email(message = "Customer email must be a valid email format")` on `email`
 - **Controller Boundary Enforcement:** Added `@Valid` to `@RequestBody @Valid Customer customer` in both `createCustomer` and `updateCustomer` endpoints, alongside `@Validated` and `@Size(max = 10)` on ID path variables.
 
-### C. Centralized Exception Handling & Duplicate ID Protection
-*Instructor Feedback Addressed:* Add handling and testing for missing IDs and duplicate IDs.
+### C. Centralized Exception Handling & Null/Blank/Duplicate ID Protection
+*Instructor Feedback Addressed:* Add handling and testing for null IDs, missing IDs, and duplicate IDs with clear HTTP 400/409 responses.
 *Remediation Applied:*
+- **Null & Blank ID Defensive Guard:** Added defensive null/blank check in `EnhancedCRUDServiceImpl.createCustomer()` before the `ConcurrentHashMap.containsKey()` call (which throws `NullPointerException` on null keys). When ID is null or blank, throws `IllegalArgumentException("Customer ID must not be null or blank")`, preventing the map operation entirely.
 - **Duplicate Resource Protection:** Implemented `DuplicateResourceException` thrown by `EnhancedCRUDServiceImpl.createCustomer()` when attempting to insert a customer ID that already exists. Mapped to **HTTP 409 Conflict** in `GlobalExceptionHandler.java`.
 - **Missing ID Handling:** Implemented `ResourceNotFoundException` thrown on read, update, or delete when the target customer ID is not present. Mapped to **HTTP 404 Not Found** in `GlobalExceptionHandler.java`.
-- **Validation Failure Mapping:** Handled `MethodArgumentNotValidException` to intercept validation rejections (blank name, invalid email, oversized fields), returning **HTTP 400 Bad Request** with a detailed `fieldErrors` map.
+- **Validation Failure Mapping:** Handled `MethodArgumentNotValidException` to intercept validation rejections (blank name, blank id, invalid email, oversized fields), returning **HTTP 400 Bad Request** with a detailed `fieldErrors` map.
 
 ### D. Deep Automated Test Coverage (Addressing 3-1 Feedback Across All 7 Scenarios)
 *Instructor Feedback Addressed:* Deepen verification with tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data.
 *Remediation Applied:*
 Constructed two automated test suites:
-1. **Service Unit Test Suite (`EnhancedCRUDServiceTest.java`):**
+1. **Service Unit Test Suite (`EnhancedCRUDServiceTest.java`) — 9 Tests:**
    - `testGetAllCustomers`: Verifies reading all customers.
    - `testGetCustomerByIdSuccess`: Verifies reading a single customer by ID.
    - `testGetCustomerByIdMissingIdThrowsException`: Verifies `ResourceNotFoundException` on missing read ID.
    - `testCreateCustomerSuccess`: Verifies creating a unique customer.
    - `testCreateCustomerDuplicateIdThrowsException`: Verifies `DuplicateResourceException` on duplicate ID creation.
+   - `testCreateCustomerNullIdThrowsException`: Verifies `IllegalArgumentException` when creating with null ID. *(Added: Milestone Two Feedback)*
    - `testUpdateCustomerSuccess`: Verifies updating customer details.
    - `testUpdateCustomerMissingIdThrowsException`: Verifies `ResourceNotFoundException` on missing update ID.
    - `testDeleteCustomerSuccess`: Verifies deleting an existing customer.
    - `testDeleteCustomerMissingIdThrowsException`: Verifies `ResourceNotFoundException` on missing delete ID.
-2. **Controller Integration & Mock Test Suite (`EnhancedCRUDControllerTest.java`):**
+2. **Controller Integration & Mock Test Suite (`EnhancedCRUDControllerTest.java`) — 12 Tests:**
    - Read All (HTTP 200 OK)
    - Read by ID (HTTP 200 OK)
-   - Missing ID (HTTP 404 Not Found via `GlobalExceptionHandler`)
+   - Missing ID on Read (HTTP 404 Not Found via `GlobalExceptionHandler`)
    - Create Success (HTTP 201 Created)
    - Duplicate ID Rejection (HTTP 409 Conflict)
    - Invalid Customer Data - Malformed Email (HTTP 400 Bad Request)
    - Invalid Customer Data - Blank Name (HTTP 400 Bad Request)
+   - Invalid Customer Data - Blank ID (HTTP 400 Bad Request) *(Added: Milestone Two Feedback)*
    - Update Success (HTTP 200 OK)
    - Update Missing ID (HTTP 404 Not Found)
    - Delete Success (HTTP 204 No Content)

@@ -46,6 +46,9 @@ public class EnhancedCRUDServiceImpl implements EnhancedCRUDService {
         if (customer == null) {
             throw new IllegalArgumentException("Customer object must not be null.");
         }
+        if (customer.getId() == null || customer.getId().trim().isEmpty()) {
+            throw new IllegalArgumentException("Customer ID must not be null or blank.");
+        }
         if (customerMap.containsKey(customer.getId())) {
             throw new DuplicateResourceException("Customer with ID '" + customer.getId() + "' already exists.");
         }
