@@ -8,7 +8,19 @@ echo  CS 499 - C++ Course Advising Benchmark Suite
 echo  Compiling HashTable.cpp ...
 echo =====================================================
 
-REM Try MSVC first
+REM Check if cl is already in PATH
+where cl >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    REM Try auto-loading MSVC from Visual Studio 2022
+    if exist "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" (
+        call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
+    ) else if exist "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat" (
+        call "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
+    ) else if exist "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" (
+        call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
+    )
+)
+
 where cl >nul 2>&1
 if %ERRORLEVEL% == 0 (
     echo Using MSVC cl compiler...
@@ -20,7 +32,8 @@ if %ERRORLEVEL% == 0 (
         echo Using g++ compiler...
         g++ -std=c++17 -O3 -o HashTable.exe HashTable.cpp
     ) else (
-        echo ERROR: No C++ compiler found. Install MSVC (Visual Studio 2022) or MinGW g++.
+        echo ERROR: No C++ compiler found.
+        echo Please run this from a Visual Studio 2022 Developer Command Prompt or install MinGW g++.
         pause
         exit /b 1
     )
