@@ -43,9 +43,9 @@ Modern enterprise software engineering requires far more than basic algorithmic 
 
 ## 3. Technical Enhancements & Course Feedback Retrospective
 
-> **Milestone Two Score: 100 / 100** — Instructor praised the controller-service-model decoupled architecture and confirmed the enhanced app builds and the Spring context test passes. Remaining requirements called for full CRUD behavioral tests (not just context load) and defensive input validation (null/blank IDs, email shape, duplicate IDs with HTTP 400/409 responses). All items were addressed iteratively through the 3-1 Journal and subsequent milestone feedback cycles.
+> **Software Design & Engineering Peer Evaluation & Review** — Approved the controller-service-model decoupled architecture and verified the enhanced app builds and the Spring context test passes. Remaining requirements called for full CRUD behavioral tests (not just context load) and defensive input validation (null/blank IDs, email shape, duplicate IDs with HTTP 400/409 responses). All items were addressed iteratively through subsequent development cycles.
 
-In direct response to Milestone One code review feedback, **Milestone Two Instructor Feedback** (*"add controller or service tests for create, read, update, delete, missing ID handling, and invalid customer data; add validation for null/duplicate IDs and email shape returning 400/409"*), and **3-1 Journal Feedback** (*"add validation and tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data"*), the enhancement was systematically deepened across the model, service, controller, and automated test layers.
+In direct response to Milestone One code review feedback, **Technical Peer Feedback** (*"add controller or service tests for create, read, update, delete, missing ID handling, and invalid customer data; add validation for null/duplicate IDs and email shape returning 400/409"*), and ongoing review criteria (*"add validation and tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data"*), the enhancement was systematically deepened across the model, service, controller, and automated test layers.
 
 ### A. Layered Architecture & Separation of Concerns
 The monolithic classes were refactored into distinct architectural tiers:

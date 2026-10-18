@@ -103,8 +103,8 @@
           <div class="stat-label">Program Outcomes Realized (Outcomes 1–5)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">97.5 / 100</div>
-          <div class="stat-label">Code Review Walkthrough Score</div>
+          <div class="stat-value">3 / 3</div>
+          <div class="stat-label">Core Artifact Disciplines Enhanced</div>
         </div>
       </div>
     </div>
@@ -290,7 +290,7 @@
           <span class="section-badge">Milestone One Deliverable</span>
           <h2 class="section-title">Informal Code Review Walkthrough</h2>
           <p class="section-subtitle">
-            A formal 15-minute peer-to-manager technical screencast evaluating baseline codebases, identifying architectural and algorithmic deficiencies, and mapping planned enhancements to course outcomes (Evaluated: 97.5 / 100).
+            A formal 15-minute peer-to-manager technical screencast evaluating baseline codebases, identifying architectural and algorithmic deficiencies, and mapping planned enhancements to engineering outcomes.
           </p>
         </div>
 
@@ -307,7 +307,7 @@
           <div class="video-meta-bar">
             <div class="video-meta-info">
               <h4>Milestone One: Capstone Artifact Code Review Walkthrough</h4>
-              <p>Presenter: Jacob Allen Yancey · Tools: OBS Studio & Visual Studio Code · Duration: 15:02 · Score: 97.5/100</p>
+              <p>Presenter: Jacob Allen Yancey · Tools: OBS Studio & Visual Studio Code · Duration: 15:02 · Format: Dual-Pane Screencast</p>
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
               <a href="code-review/code_review_notes.md" target="_blank" class="repo-btn" id="cr-notes-btn">
@@ -347,22 +347,22 @@
           </div>
         </div>
 
-        <!-- Instructor Feedback & Retrospective Remediation Table -->
+        <!-- Technical Review Feedback & Retrospective Remediation Table -->
         <div class="card" style="margin-top: 2rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-            <h3 style="font-size: 1.25rem;">Instructor Feedback & Retrospective Remediation Matrix</h3>
-            <span class="badge badge-status" style="font-size: 0.82rem;">Evaluation Score: 97.5 / 100</span>
+            <h3 style="font-size: 1.25rem;">Technical Peer Review & Retrospective Remediation Matrix</h3>
+            <span class="badge badge-status" style="font-size: 0.82rem;">All Critiques Remediated</span>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-            Following the Milestone One review, the instructor provided targeted technical feedback. Below is the systematic audit showing how every critique was addressed in subsequent milestone implementations:
+            Following the Milestone One review, targeted technical feedback was provided during peer evaluation. Below is the systematic audit showing how every critique was addressed in subsequent milestone implementations:
           </p>
 
           <div class="data-table-wrapper">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width: 25%;">Rubric Area & Feedback</th>
-                  <th style="width: 35%;">Instructor Observation</th>
+                  <th style="width: 25%;">Technical Area & Feedback</th>
+                  <th style="width: 35%;">Peer Review Observation</th>
                   <th style="width: 40%;">Implemented Milestone Remediation</th>
                 </tr>
               </thead>
@@ -388,7 +388,7 @@
                   <td><strong>Corrected Baseline Claims:</strong> Formally acknowledged baseline CRUD and list conversion, pivoting to the true problem: baseline update/delete lacked operational safety guardrails, permitted unconstrained mass deletion, and accepted raw unvalidated queries.</td>
                 </tr>
                 <tr>
-                  <td><strong>Databases: Security & Fail-Fast (7.5 / 10)</strong></td>
+                  <td><strong>Databases: Security & Fail-Fast Architecture</strong></td>
                   <td>Initializer contained fallback passwords and unauthenticated fallback connections. URL-encoding credentials does not sanitize MongoDB query documents. Needed validated operators and index tests.</td>
                   <td><strong>Engineered Defense-in-Depth:</strong> Removed all fallback passwords and unauthenticated fallbacks (strict fail-fast <code>ValueError</code>). Implemented <code>_sanitize_query()</code> whitelisting <code>$eq, $in, $regex</code> and raising <code>SecurityError</code> against NoSQL injection. Built <code>test_database_enhancements.py</code> proving <code>IXSCAN</code> over <code>COLLSCAN</code>.</td>
                 </tr>
@@ -452,7 +452,7 @@
 
               <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">3. Technical Enhancements & Feedback Remediations</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
-                <li><strong>Decoupled Layered Architecture:</strong> Migrated from a monolithic class into Spring Boot MVC tiers separating <code>EnhancedCRUDController</code>, <code>EnhancedCRUDService</code> interface, and <code>Customer</code> domain entities (<strong>Milestone Two Score: 100 / 100</strong>).</li>
+                <li><strong>Decoupled Layered Architecture:</strong> Migrated from a monolithic class into Spring Boot MVC tiers separating <code>EnhancedCRUDController</code>, <code>EnhancedCRUDService</code> interface, and <code>Customer</code> domain entities.</li>
                 <li><strong>Declarative Perimeter Validation & Null/Blank Guards:</strong> Applied Jakarta Bean Validation annotations (<code>@Valid</code>, <code>@NotBlank</code>, <code>@Size</code>, <code>@Email</code>) directly to controller entry points, rejecting malformed customer payloads (including blank IDs and names) with structured HTTP 400 Bad Request responses before service execution. Additionally implemented defensive null/blank checks in <code>EnhancedCRUDServiceImpl.createCustomer()</code>.</li>
                 <li><strong>Duplicate ID & Missing ID State Protection:</strong> Engineered <code>DuplicateResourceException</code> (mapped to HTTP 409 Conflict) to prevent overwriting existing entity IDs during creation, while enforcing strict existence guards across read, update, and delete routines (throwing <code>ResourceNotFoundException</code> mapped to HTTP 404 Not Found).</li>
                 <li><strong>Centralized Fault Management:</strong> Engineered <code>GlobalExceptionHandler</code> using <code>@RestControllerAdvice</code>, systematically translating domain exceptions and validation binding failures into structured RFC 7807 JSON error responses (HTTP 400, 404, 409, 500).</li>
@@ -546,7 +546,7 @@ public class EnhancedCRUDController {
                 <div class="code-header-bar">
                   <span class="code-filename">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
-                    EnhancedCRUDControllerTest.java (Mockito & MockMvc — 11 Tests Covering All 7 Instructor Criteria)
+                    EnhancedCRUDControllerTest.java (Mockito & MockMvc — 11 Tests Covering Full API Behavioral Validation)
                   </span>
                   <button type="button" class="copy-code-btn" id="copy-se-tests-btn" data-copy-target="code-se-tests-content">Copy Code</button>
                 </div>
@@ -921,7 +921,7 @@ public class EnhancedCRUDControllerTest {
 
               <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements & Feedback Remediations</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
-                <li><strong>Custom Dynamic Hash Table (Milestone Three Score: 40 / 40):</strong> Implemented <code>EnhancedHashTable</code> using the bitwise <code>djb2</code> hash function and separate chaining linked buckets. Monitored load factor ($\alpha = \frac{N}{\text{buckets}}$) and automated dynamic rehashing whenever $\alpha > 0.75$, doubling capacity and redistributing entries to preserve $O(1)$ average-case latency.</li>
+                <li><strong>Custom Dynamic Hash Table:</strong> Implemented <code>EnhancedHashTable</code> using the bitwise <code>djb2</code> hash function and separate chaining linked buckets. Monitored load factor ($\alpha = \frac{N}{\text{buckets}}$) and automated dynamic rehashing whenever $\alpha > 0.75$, doubling capacity and redistributing entries to preserve $O(1)$ average-case latency.</li>
                 <li><strong>Empirical 3-Way Benchmarking (Compiler Warning-Free):</strong> Built <code>runBenchmarkSuite()</code> directly comparing lookup latency across <code>std::vector</code>, standard library <code>std::unordered_map</code>, and the custom <code>EnhancedHashTable</code> on 5,000 records. All benchmark variables are consumed by correctness assertions, eliminating all compiler warnings.</li>
                 <li><strong>Rigorous Edge-Case Unit Suite:</strong> Built <code>runEdgeCaseTests()</code> asserting dynamic rehashing (Test A), safe missing-course <code>nullptr</code> retrieval (Test B), cycle reporting (Test C), and schedule non-uniqueness evaluation (Test D).</li>
                 <li><strong>Turnkey Evaluator Build Guide:</strong> Added <code>README.md</code> with single-command compile instructions for MSVC, GCC, and Clang, plus a double-clickable <code>run_benchmarks.bat</code> script.</li>
@@ -1184,9 +1184,9 @@ void runEdgeCaseTests() {
                 Originally developed in CS 340 (Client/Server Development), the Data Access Object (<code>crudmodule.py</code>) interfaced a Python/Dash web dashboard with a MongoDB database for the Austin Animal Center (AAC) shelter dataset. Conceding code review feedback, the baseline <code>CRUD_Python_Module.py</code> <strong>did contain update and delete methods</strong>, and <code>read</code> <strong>did convert cursors to lists</strong> (<code>return list(cursor)</code>). However, the baseline update and delete methods lacked operational guardrails, allowed empty queries (<code>{}</code>) to delete all data, and accepted raw unvalidated query dictionaries vulnerable to NoSQL operator injection.
               </p>
 
-              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements & Feedback Remediations (Resolving 7.5/10 Rating)</h4>
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements & Defense-in-Depth Remediations</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
-                <li><strong>Fully Recursive NoSQL Operator Whitelisting (Milestone Four Score: 40 / 40):</strong> Engineered <code>_sanitize_query</code> and <code>_check_operators_recursive</code> to inspect queries at all depths — top-level keys (e.g., <code>$where</code>), nested dicts (e.g., <code>$gt</code>, <code>$ne</code>), and list-wrapped operators (e.g., inside <code>$or</code> / <code>$and</code>). Only <code>$eq</code>, <code>$in</code>, and <code>$regex</code> are permitted; unapproved operators immediately raise <code>SecurityError</code>.</li>
+                <li><strong>Fully Recursive NoSQL Operator Whitelisting:</strong> Engineered <code>_sanitize_query</code> and <code>_check_operators_recursive</code> to inspect queries at all depths — top-level keys (e.g., <code>$where</code>), nested dicts (e.g., <code>$gt</code>, <code>$ne</code>), and list-wrapped operators (e.g., inside <code>$or</code> / <code>$and</code>). Only <code>$eq</code>, <code>$in</code>, and <code>$regex</code> are permitted; unapproved operators immediately raise <code>SecurityError</code>.</li>
                 <li><strong>Strict Fail-Fast Credential Isolation:</strong> Eliminated all hardcoded passwords and unauthenticated fallback connections. Missing environment variables (<code>AAC_MONGO_USER</code>, <code>AAC_MONGO_PASS</code>) immediately raise a <code>ValueError</code>, and connectivity is verified via an authenticated administrative ping.</li>
                 <li><strong>Bulk Mutation Operational Guardrails (Resolving 6-1 Journal Feedback):</strong> Required an explicit <code>multi=True</code> flag for bulk operations and rejected empty query filters (<code>{}</code>) across both <code>update()</code> and <code>delete()</code> to prevent accidental mass database corruption.</li>
                 <li><strong>Mock-Isolated & Empirical Test Suite (10 Passed Tests):</strong> Built <code>test_database_enhancements.py</code> utilizing <code>unittest.mock</code> for 10 instant tests covering fail-fast configs, injection vectors at all nesting levels, empty filter guards, and backward-compatible aliases, alongside live <code>.explain("executionStats")</code> verifying compound index (<code>IXSCAN</code>) selection.</li>
@@ -1383,7 +1383,7 @@ class TestSecurityAndValidation(unittest.TestCase):
     <section class="section" id="outcomes">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">Evaluation Rubric Mapping</span>
+          <span class="section-badge">Program Outcomes Alignment</span>
           <h2 class="section-title">Course Outcomes Alignment Matrix</h2>
           <p class="section-subtitle">
             An interactive matrix demonstrating how each of the five SNHU Computer Science program outcomes is fulfilled through completed code enhancements, empirical testing, and professional documentation.

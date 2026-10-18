@@ -3,7 +3,7 @@
 **Artifact:** C++ Academic Course Advising & Prerequisite Sequencing System  
 **Enhancement:** Custom DJB2 Hash Table + Kahn's Topological Sort Graph  
 **Author:** Jacob Allen Yancey — CS 499 Computer Science Capstone  
-**Evaluation Status:** Milestone Three: **40 / 40 (A)**
+**Status:** Enhancement Verified — Turnkey Benchmark & Test Suite Passing
 
 ---
 

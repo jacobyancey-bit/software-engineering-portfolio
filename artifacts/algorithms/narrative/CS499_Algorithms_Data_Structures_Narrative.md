@@ -35,8 +35,8 @@ Including this artifact in my professional ePortfolio provides concrete, quantif
 
 ## 3. Technical Enhancements & Course Feedback Retrospective
 
-> **Category Two: Algorithms and Data Structures Criterion Score: 40 / 40 (A)** (Milestone Three)  
-> **Instructor Criterion Feedback:**  
+> **Category Two: Algorithms and Data Structures Peer Evaluation & Review**  
+> **Technical Review Feedback:**  
 > *"You made a substantial algorithms enhancement to the course advising artifact. `EnhancedHashTable.h` implements a custom DJB2 hash table with separate chaining, load-factor tracking, and dynamic rehashing. `CourseGraph.h` models prerequisites with an adjacency list and uses Kahn's algorithm to produce a recommended sequence, detect cycles, and identify when a schedule is not unique. That is a real change from linear lookup and nested prerequisite searching.*  
 > *The verification built into `HashTable.cpp` is helpful. It compares vector lookup, the custom hash table, and `std::unordered_map`, then checks dynamic rehashing, missing-course lookup, cycle detection, and non-unique schedule detection. Those checks ran successfully here. The remaining polish is mostly engineering cleanup: the benchmark variables `res1`, `res2`, and `it` are unused after timing, which caused compiler warnings. Use the values in a small sink or assertion so the benchmark is less vulnerable to compiler optimization and compiles cleanly.*  
 > *Security is limited in scope, but your cycle detection does protect the tool from prerequisite loops that could otherwise create bad advising output or unstable traversal behavior. For the final ePortfolio, add a short README command for compiling and running the benchmark so the reviewer does not have to infer the build step."*

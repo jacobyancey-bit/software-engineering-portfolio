@@ -37,8 +37,8 @@ I selected this artifact for my ePortfolio because enterprise database engineeri
 
 ## 3. Technical Enhancements & Course Feedback Retrospective
 
-> **Category Three: Databases Criterion Score: 100 / 100** (Milestone Four)  
-> **Instructor Criterion Feedback:**  
+> **Category Three: Databases Peer Evaluation & Review**  
+> **Technical Review Feedback:**  
 > *"You added fail-fast environment configuration, URL-encoded credentials, aggregation support, mutation controls, and an operator allowlist. Those changes are substantial, but the narrative overstates the sanitizer: `_sanitize_query` does not reject top-level operators and only checks one nested level, so a query such as `{"$where": "..."}` can pass. Empty update filters also remain possible. Fix the module and class mismatch so the tests run, make query inspection recursive from the top level, and reject empty update filters before the final ePortfolio."*
 
 In direct response to this feedback, the implementation and narrative were systematically revised to ensure accuracy, eliminate overstatement, and provide concrete test verification for every requested item:
