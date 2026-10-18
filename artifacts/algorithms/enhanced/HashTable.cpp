@@ -47,17 +47,24 @@ void runBenchmarkSuite() {
     auto end = std::chrono::high_resolution_clock::now();
     double vectorTime = std::chrono::duration<double, std::milli>(end - start).count();
 
+    // Verify result is valid (also prevents unused-variable warnings)
+    assert(res1 != nullptr && res1->courseId == targetId);
+
     // Benchmark Custom DJB2 Hash Table
     start = std::chrono::high_resolution_clock::now();
     Course* res2 = customHashTable.search(targetId);
     end = std::chrono::high_resolution_clock::now();
     double customHashTime = std::chrono::duration<double, std::milli>(end - start).count();
 
+    assert(res2 != nullptr && res2->courseId == targetId);
+
     // Benchmark std::unordered_map
     start = std::chrono::high_resolution_clock::now();
     auto it = stlMap.find(targetId);
     end = std::chrono::high_resolution_clock::now();
     double stlMapTime = std::chrono::duration<double, std::milli>(end - start).count();
+
+    assert(it != stlMap.end() && it->first == targetId);
 
     std::cout << std::fixed << std::setprecision(5);
     std::cout << "Vector O(N) Lookup Time        : " << vectorTime << " ms\n";

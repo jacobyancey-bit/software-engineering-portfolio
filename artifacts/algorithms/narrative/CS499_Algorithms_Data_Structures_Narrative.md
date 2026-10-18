@@ -33,9 +33,12 @@ Including this artifact in my professional ePortfolio provides concrete, quantif
 
 ---
 
-## 3. Technical Enhancements & Code Review Retrospective
+## 3. Technical Enhancements & Course Feedback Retrospective
 
-In direct response to Milestone One code review feedback, the enhancement was expanded to incorporate multi-way benchmarking, rigorous edge-case testing, and precise graph theory semantics.
+> **4-2 Milestone Three Score: 40 / 40 (A)** · **4-1 Journal Score: 15 / 15 (A)**  
+> Instructor confirmed the custom hash table, dynamic rehashing, graph-based prerequisite handling, and built-in verification gave the artifact real technical substance. Remaining feedback: *"clean up the benchmark warnings and include a simple compile/run command in the final package."* Both items are addressed below.
+
+In direct response to Milestone One code review feedback and 4-1/4-2 milestone feedback, the enhancement was expanded to incorporate multi-way benchmarking, rigorous edge-case testing, warning-free compilation, and a turnkey evaluator build guide.
 
 ### A. Custom Dynamic Hash Table (`EnhancedHashTable.h`)
 - **DJB2 Hashing Algorithm:** Replaced linear vector traversal with the `djb2` hash function, known for its excellent uniform bit dispersion and low collision rates on alphanumeric keys (e.g., `"CS300"`, `"MATH240"`):
@@ -50,14 +53,32 @@ In direct response to Milestone One code review feedback, the enhancement was ex
 - **Schedule Non-Uniqueness Evaluation:** When multiple courses simultaneously have an in-degree of 0 (e.g., introductory Math and CS courses that can be taken in parallel), multiple valid topological orderings exist. The algorithm explicitly tracks `zeroDegreeQueue.size() > 1` and flags `isUniqueSchedule = false`, acknowledging that multiple valid completion pathways exist rather than claiming a single "uniquely optimal" schedule.
 
 ### C. Automated Benchmark & Edge-Case Unit Testing Suite (`HashTable.cpp`)
-*Instructor Feedback Addressed:* The initial review did not demonstrate benchmarks against `std::unordered_map` or tests for collision, rehashing, missing courses, and cycles.
+*Instructor Feedback Addressed:* The initial review did not demonstrate benchmarks against `std::unordered_map` or tests for collision, rehashing, missing courses, and cycles. 4-1/4-2 feedback additionally required eliminating benchmark compiler warnings.
 *Remediation Applied:*
 1. **Automated Multi-Way Benchmark (`runBenchmarkSuite()`):** Built an automated benchmark comparing `std::vector`, `std::unordered_map`, and `EnhancedHashTable` on 5,000 records.
-2. **Automated Unit Verification Suite (`runEdgeCaseTests()`):**
-   - **Test A (Collision & Dynamic Rehashing):** Forces collisions in a tiny table (capacity 3) and verifies bucket expansion (`bucketCount() > 3`) when crossing $\alpha > 0.75$.
+2. **Benchmark Warnings Eliminated (Remediating 4-1 & 4-2 Feedback):** All three benchmark result variables (`res1`, `res2`, `it`) now immediately follow each timing block with a correctness `assert()` (e.g., `assert(res1 != nullptr && res1->courseId == targetId)`). This simultaneously verifies lookup correctness and consumes each variable, producing zero `-Wunused-variable` warnings across MSVC, GCC, and Clang.
+3. **Automated Unit Verification Suite (`runEdgeCaseTests()`):**
+   - **Test A (Collision & Dynamic Rehashing):** Forces collisions in a tiny table (capacity 3) and verifies bucket expansion (`bucketCount() > 3`) when crossing α > 0.75.
    - **Test B (Missing-Course Safety):** Confirms non-crashing, safe `nullptr` returns when searching for non-existent course keys (`search("NON_EXISTENT_999")`).
-   - **Test C (Cycle Detection):** Injects a circular loop ($CS100 \to CS200 \to CS300 \to CS100$) and asserts `hasCycle == true` and `cyclicCourses.size() > 0`.
+   - **Test C (Cycle Detection):** Injects a circular loop ($CS100 → CS200 → CS300 → CS100$) and asserts `hasCycle == true` and `cyclicCourses.size() > 0`.
    - **Test D (Schedule Non-Uniqueness):** Evaluates parallel branches and asserts `isUniqueSchedule == false`.
+
+### D. Compile & Run Guide (Remediating 4-1 & 4-2 Feedback)
+A turnkey evaluator guide was added as `README.md` and `run_benchmarks.bat` in this directory:
+
+**MSVC (Visual Studio 2022 Developer Command Prompt):**
+```
+cl /std:c++17 /O2 /EHsc HashTable.cpp /Fe:HashTable.exe && HashTable.exe
+```
+**GCC / MinGW / Clang:**
+```
+g++ -std=c++17 -O3 -o HashTable.exe HashTable.cpp && HashTable.exe
+```
+**Linux / macOS:**
+```
+g++ -std=c++17 -O3 -o HashTable HashTable.cpp && ./HashTable
+```
+**Windows Batch Script:** Double-click `run_benchmarks.bat` — automatically selects MSVC or GCC.
 
 ---
 
