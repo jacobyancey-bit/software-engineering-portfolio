@@ -36,3 +36,6 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Private local notes & video scripts (not for public site)
+code-review/CS499_Comprehensive_Code_Review_Video_Script.md
