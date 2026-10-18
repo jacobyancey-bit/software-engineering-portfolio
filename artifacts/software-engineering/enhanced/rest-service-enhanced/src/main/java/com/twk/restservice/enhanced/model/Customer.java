@@ -1,14 +1,33 @@
 package com.twk.restservice.enhanced.model;
 
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 
+/**
+ * Enhanced Customer Domain Model & DTO with Declarative Validation Annotations.
+ * Addresses code review feedback requiring explicit boundary validation.
+ */
 public class Customer {
+
+    @NotBlank(message = "Customer ID must not be blank")
+    @Size(min = 1, max = 10, message = "Customer ID must not exceed 10 characters")
     private String id;
+
+    @NotBlank(message = "Customer name must not be blank")
+    @Size(min = 2, max = 50, message = "Customer name must be between 2 and 50 characters")
     private String name;
+
+    @NotBlank(message = "Customer email must not be blank")
+    @Email(message = "Customer email must be a valid email format")
     private String email;
+
     private LocalDateTime createdAt;
 
-    public Customer() {}
+    public Customer() {
+        this.createdAt = LocalDateTime.now();
+    }
 
     public Customer(String id, String name, String email) {
         this.id = id;

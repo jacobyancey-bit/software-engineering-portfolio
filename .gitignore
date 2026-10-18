@@ -17,6 +17,7 @@ Release/
 *.suo
 *.user
 .vs/
+.vscode/
 .idea/
 *.swp
 *~

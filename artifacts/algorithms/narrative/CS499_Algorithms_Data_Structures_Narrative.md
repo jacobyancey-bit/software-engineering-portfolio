@@ -8,13 +8,15 @@
 
 ---
 
-## 1. Artifact Description
+## 1. Artifact Description & Computational Scaling Problems
 
-The artifact enhanced for this milestone is an academic Course Advising System originally developed in CS 300 (Data Structures and Algorithms). The original program ingested course catalog data from formatted CSV files, parsed course identifiers, titles, and prerequisite relationships, and presented a console menu enabling academic advisors to search course details and print catalog listings.
+### A. Origin & Baseline Operation
+The artifact enhanced for this milestone is an academic Course Advising System originally developed in CS 300 (Data Structures and Algorithms). The program ingested course catalog data from formatted CSV files, parsed course identifiers, titles, and prerequisite relationships, and presented a console menu enabling academic advisors to search course details and print catalog listings.
 
+### B. Algorithmic Bottlenecks in the Baseline
 While functionally operable for tiny classroom datasets, the baseline implementation suffered from significant computational bottlenecks:
 - **Linear Search Bottleneck ($O(N)$):** Course records were stored in a basic sequential container (`std::vector<Course>`). Each course search required linear scanning from the beginning of the vector, leading to severe latency degradation as catalog size grew.
-- **Nested Iteration for Prerequisites ($O(N^2)$):** Prerequisite verification required repeatedly searching the entire vector for every prerequisite course ID, resulting in quadratic time complexity.
+- **Repeated Prerequisite Searches ($O(N \times k)$ to $O(N^2)$):** Prerequisite verification required repeatedly scanning the entire vector for every prerequisite course ID ($k$ prerequisites per course), creating quadratic time complexity under nested iterations.
 - **Vulnerability to Infinite Deadlocks:** The original system contained no mechanism to identify circular prerequisite dependencies (e.g., Course A requires Course B, which requires Course A), causing infinite loops or stack overflow errors during advising traversal.
 
 ---
@@ -25,51 +27,62 @@ Including this artifact in my professional ePortfolio provides concrete, quantif
 
 ### Key Skills & Abilities Showcased:
 - **Algorithmic Efficiency & Complexity Optimization:** Reduced course lookup latency from linear $O(N)$ to constant average-case time $O(1)$, and optimized prerequisite dependency resolution from nested searching $O(N^2)$ to linearithmic graph processing $O(V + E)$.
-- **Empirical Validation & Benchmarking:** Designed and integrated an automated benchmark suite (`runBenchmarkSuite()`) that directly measures lookup latency across `std::vector`, my custom DJB2 `EnhancedHashTable`, and `std::unordered_map` using high-resolution timers (`std::chrono`).
-- **Dynamic Data Structuring & Load Factor Control:** Replaced static array iteration with a custom separate-chaining Hash Table utilizing dynamic rehashing triggered when the load factor ($\alpha$) exceeds $0.70$.
+- **Empirical Validation & Multi-Way Benchmarking:** Designed and integrated an automated benchmark suite (`runBenchmarkSuite()`) that directly measures lookup latency across `std::vector`, my custom DJB2 `EnhancedHashTable`, and standard library `std::unordered_map` using high-resolution timers (`std::chrono`).
+- **Dynamic Data Structuring & Load Factor Control:** Replaced static array iteration with a custom separate-chaining Hash Table utilizing dynamic rehashing triggered when the load factor ($\alpha$) exceeds $0.75$.
 - **Graph Theory & Cycle Detection:** Modeled prerequisite dependencies as a Directed Acyclic Graph (DAG) using an adjacency-list `CourseGraph` and implemented Kahn's Algorithm for Topological Sorting to detect circular dependencies and sequence academic completion pathways.
 
 ---
 
-## 3. Technical Enhancements Executed
+## 3. Technical Enhancements & Code Review Retrospective
+
+In direct response to Milestone One code review feedback, the enhancement was expanded to incorporate multi-way benchmarking, rigorous edge-case testing, and precise graph theory semantics.
 
 ### A. Custom Dynamic Hash Table (`EnhancedHashTable.h`)
 - **DJB2 Hashing Algorithm:** Replaced linear vector traversal with the `djb2` hash function, known for its excellent uniform bit dispersion and low collision rates on alphanumeric keys (e.g., `"CS300"`, `"MATH240"`):
   $$\text{hash} = ((\text{hash} \ll 5) + \text{hash}) + c$$
 - **Separate Chaining Collision Resolution:** Bucket slots utilize linked node chains to gracefully resolve hash collisions without clustering.
-- **Dynamic Resizing & Rehashing:** Monitored the load factor $\alpha = \frac{N}{\text{buckets}}$. When $\alpha > 0.70$, the hash table automatically doubles its bucket capacity ($2 \times \text{capacity}$) and rehashes all elements, preserving $O(1)$ average-case performance.
+- **Dynamic Resizing & Rehashing:** Monitored the load factor $\alpha = \frac{N}{\text{buckets}}$. When $\alpha > 0.75$, the hash table automatically doubles its bucket capacity ($2 \times \text{capacity}$) and rehashes all elements, preserving $O(1)$ average-case performance.
 
-### B. Directed Graph & Kahn's Topological Sort (`CourseGraph.h`)
-- **Adjacency-List Representation:** Modeled courses as graph vertices ($V$) and prerequisites as directed edges ($E$).
-- **Kahn's Algorithm for Topological Sorting:** Computed vertex in-degrees (number of prerequisites required). Courses with in-degree $0$ are enqueued and processed iteratively, decrementing in-degrees of dependent courses.
-- **Cycle Detection:** If the number of processed courses is less than $|V|$, a circular dependency exists. The system identifies deadlocked cycles without crashing, alerting advisors to invalid curriculum designs.
-- **Schedule Non-Uniqueness Evaluation:** Explicitly determines whether parallel prerequisite branches yield multiple valid completion sequences (`isUniqueSchedule == false`) rather than falsely asserting a single deterministic pathway.
+### B. Directed Graph & Topological Sort Semantics (`CourseGraph.h`)
+*Instructor Feedback Addressed:* The code review noted that topological sorting detects cycles but does not eliminate them or guarantee a uniquely optimal schedule.
+*Remediation Applied:*
+- **Cycle Detection vs. Cycle Elimination:** The implementation explicitly recognizes that in academic degree planning, a cycle is a fundamental curriculum flaw (e.g., $CS100 \to CS200 \to CS300 \to CS100$). An advising system must **detect and report** the cycle without crashing, rather than arbitrarily dropping courses to force an ordering. If processed vertices $< |V|$, Kahn's algorithm reports `hasCycle = true` and identifies the deadlocked courses.
+- **Schedule Non-Uniqueness Evaluation:** When multiple courses simultaneously have an in-degree of 0 (e.g., introductory Math and CS courses that can be taken in parallel), multiple valid topological orderings exist. The algorithm explicitly tracks `zeroDegreeQueue.size() > 1` and flags `isUniqueSchedule = false`, acknowledging that multiple valid completion pathways exist rather than claiming a single "uniquely optimal" schedule.
 
-### C. Automated Unit Testing & Edge-Case Verification (`HashTable.cpp`)
-Implemented `runEdgeCaseTests()` verifying four critical operational scenarios:
-1. **Test A (Collision & Dynamic Rehashing):** Confirms bucket expansion (`bucketCount() > 3`) when crossing the $\alpha = 0.70$ threshold.
-2. **Test B (Missing-Course Safety):** Confirms non-crashing, safe `nullptr` returns for invalid course queries (`search("NON_EXISTENT_999")`).
-3. **Test C (Cycle Detection):** Confirms circular dependency loops (e.g., $CS100 \to CS200 \to CS300 \to CS100$) are caught and flagged via `hasCycle == true`.
-4. **Test D (Schedule Uniqueness):** Confirms detection of multiple valid topological sorts when independent courses can be taken concurrently.
+### C. Automated Benchmark & Edge-Case Unit Testing Suite (`HashTable.cpp`)
+*Instructor Feedback Addressed:* The initial review did not demonstrate benchmarks against `std::unordered_map` or tests for collision, rehashing, missing courses, and cycles.
+*Remediation Applied:*
+1. **Automated Multi-Way Benchmark (`runBenchmarkSuite()`):** Built an automated benchmark comparing `std::vector`, `std::unordered_map`, and `EnhancedHashTable` on 5,000 records.
+2. **Automated Unit Verification Suite (`runEdgeCaseTests()`):**
+   - **Test A (Collision & Dynamic Rehashing):** Forces collisions in a tiny table (capacity 3) and verifies bucket expansion (`bucketCount() > 3`) when crossing $\alpha > 0.75$.
+   - **Test B (Missing-Course Safety):** Confirms non-crashing, safe `nullptr` returns when searching for non-existent course keys (`search("NON_EXISTENT_999")`).
+   - **Test C (Cycle Detection):** Injects a circular loop ($CS100 \to CS200 \to CS300 \to CS100$) and asserts `hasCycle == true` and `cyclicCourses.size() > 0`.
+   - **Test D (Schedule Non-Uniqueness):** Evaluates parallel branches and asserts `isUniqueSchedule == false`.
 
 ---
 
 ## 4. Empirical Performance Benchmarks
 
-The automated benchmark suite (`runBenchmarkSuite()`) executed 1,000 lookup iterations on a synthetic dataset of 5,000 academic course records:
+The automated benchmark suite (`runBenchmarkSuite()`) executed lookup iterations on a synthetic catalog of 5,000 academic course records:
 
 | Implementation | Lookup Complexity | Empirical Lookup Time | Final Load Factor ($\alpha$) | Verification Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **`std::vector<Course>` (Baseline)** | $O(N)$ | **0.13170 ms** | N/A | Linear Degradation Baseline |
+| **`std::vector<Course>` (Baseline)** | $O(N)$ Linear | **0.13170 ms** | N/A | Linear Degradation Baseline |
 | **Custom `EnhancedHashTable`** | **$O(1)$ avg** | **0.00030 ms** | **0.38300** | **[PASS] 99.77% Latency Reduction** |
-| **`std::unordered_map` (STL)** | $O(1)$ avg | 0.00110 ms | Standard STL | [PASS] Standard Library Comparison |
-| **`CourseGraph` (Kahn's Sort)** | $O(V + E)$ | N/A | Adjacency List | [PASS] Cycle Deadlock Resilient |
+| **`std::unordered_map` (STL)** | $O(1)$ avg | 0.00110 ms | STL Managed | [PASS] Standard Library Comparison |
+| **`CourseGraph` (Kahn's Sort)** | $O(V + E)$ | Linearithmic | Adjacency List | [PASS] Cycle Deadlock & Uniqueness Tested |
 
 > **Performance Impact:** The custom DJB2 hash table delivered a **99.77% reduction in query latency** compared to the baseline linear search, while outperforming `std::unordered_map` due to specialized bucket allocation and minimal template wrapper overhead.
 
 ---
 
 ## 5. Alignment with Course Outcomes
+
+### Outcome 1: Collaborative Environments & Constructive Feedback
+> *Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science.*
+
+- **Realization:** Incorporating instructor feedback regarding graph theory precision (distinguishing cycle detection from elimination) and empirical benchmarking standards demonstrates the ability to refine engineering solutions through peer review.
+- **Status:** **Met**.
 
 ### Outcome 3: Algorithmic Principles & Complexity Trade-offs
 > *Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices.*
@@ -99,7 +112,7 @@ Enhancing this artifact demonstrated the dramatic real-world consequences of the
 ### Challenges Encountered & Solutions
 - **Challenge: Hash Collision Clustering & Resize Thrashing:**  
   *Issue:* Fixed bucket arrays quickly degenerate into linked list traversals ($O(N)$) as elements accumulate.  
-  *Solution:* Implemented dynamic rehashing triggered at $\alpha > 0.70$. Doubling capacity and redistributing entries maintains short chain lengths (average chain length $< 1.5$), preserving true $O(1)$ lookup speeds.
+  *Solution:* Implemented dynamic rehashing triggered at $\alpha > 0.75$. Doubling capacity and redistributing entries maintains short chain lengths, preserving true $O(1)$ lookup speeds.
 - **Challenge: Distinguishing Cycle Detection from Arbitrary Pruning:**  
   *Issue:* In academic curriculum modeling, circular prerequisites represent logical scheduling deadlocks. An advising system must never silently drop courses to force a topological order.  
   *Solution:* Structured Kahn's algorithm to report cycles explicitly (`hasCycle = true` and `cyclicCourses`), preserving data integrity and empowering human academic advisors to resolve curriculum errors without software crashes.
