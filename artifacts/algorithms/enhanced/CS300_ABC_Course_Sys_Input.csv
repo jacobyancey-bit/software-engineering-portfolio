@@ -1,0 +1,7 @@
+MATH201,Discrete Mathematics
+CS100,Introduction to Computer Science
+CS200,Data Structures,CS100,MATH201
+CS300,Algorithms,CS200
+CS305,Software Security,CS200
+CS350,Operating Systems,CS300
+CS400,Capstoning,CS300,CS305

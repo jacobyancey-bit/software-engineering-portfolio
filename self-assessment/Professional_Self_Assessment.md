@@ -1,0 +1,143 @@
+# Professional Self-Assessment
+
+**Author:** Jacob Allen Yancey  
+**Program:** Bachelor of Science in Computer Science, Southern New Hampshire University  
+**Specialization:** Mobile Application Engineering, High-Performance Systems & Distributed Data Platforms  
+**Professional Role:** Founder & Lead Software Engineer, Dangling Dice Studios L.L.C.  
+
+---
+
+## 1. Executive Summary & Professional Identity
+
+As the culminating milestone of my academic journey toward a Bachelor of Science in Computer Science at Southern New Hampshire University, this professional electronic portfolio (ePortfolio) synthesizes my technical growth, engineering discipline, and readiness for advanced software industry leadership. My academic and professional trajectory has transformed from writing functional code syntax to architecting resilient, decoupled, enterprise-grade software systems guided by rigorous algorithmic analysis and defensive engineering principles.
+
+Throughout my coursework and simultaneous venture founding **Dangling Dice Studios L.L.C.**, I have specialized in **Mobile Application Engineering**, **Distributed Data Systems**, and **High-Performance Algorithm Design**. My industry work encompasses the end-to-end engineering and deployment of consumer-facing mobile applications—such as architecting an offline-first AI calculator application on the Google Play Store utilizing Flutter, Dart, Riverpod, SQLite, and the Google Gemini API—alongside high-throughput Data-as-a-Service (DaaS) web automation platforms leveraging Node.js, Playwright, Redis, BullMQ, and MongoDB.
+
+This ePortfolio presents a unified showcase of my mastery across the three foundational pillars of computer science:
+1. **Software Design and Engineering:** Transitioning legacy monolithic desktop software into a cloud-ready, interface-driven Spring Boot RESTful microservice with declarative boundary validation and centralized exception management.
+2. **Algorithms and Data Structures:** Optimizing course advising catalog lookups from linear scan time ($O(N)$) to constant average-case time ($O(1)$) using a custom DJB2 dynamic hash table with load factor monitoring ($\alpha > 0.70$), and resolving complex curriculum prerequisite chains via an adjacency-list Directed Graph utilizing Kahn's Algorithm for Topological Sorting ($O(V+E)$).
+3. **Databases:** Hardening a NoSQL Data Access Object (DAO) through strict fail-fast environment credentialing, recursive query operator whitelisting to eliminate NoSQL injection vulnerabilities, bulk mutation guardrails, multi-stage aggregation pipelines, and compound index optimization verified via `.explain("executionStats")` profiling ($O(\log N)$ IXSCAN vs. $O(N)$ COLLSCAN).
+
+Following my graduation in January 2027, I will advance my academic specialization by pursuing a **Master of Science in Information Technology with a concentration in Data Analytics** at Southern New Hampshire University (commencing March 2027), while preparing for industry credentials including **AWS Certified Solutions Architect** and **Google Associate Android Developer**.
+
+---
+
+## 2. Mastery of Course Outcomes & Quantifiable Evidence
+
+The artifacts enhanced throughout this capstone directly substantiate my comprehensive mastery of the five core SNHU Computer Science program outcomes.
+
+```mermaid
+graph TD
+    subgraph "SNHU CS 499 Course Outcomes"
+        O1["Outcome 1: Collaborative Environments"]
+        O2["Outcome 2: Professional Communications"]
+        O3["Outcome 3: Algorithmic Problem Solving"]
+        O4["Outcome 4: Innovative Techniques & Tools"]
+        O5["Outcome 5: Defensive Security Mindset"]
+    end
+
+    subgraph "Capstone Artifacts & Enhancements"
+        CR["Milestone One: Code Review Walkthrough (OBS / Screencast)"]
+        SE["Artifact 1: Spring Boot MVC Contact Service (Java)"]
+        ALGO["Artifact 2: DJB2 Hash Table & Course Graph (C++)"]
+        DB["Artifact 3: Hardened NoSQL DAO & Profiling Suite (Python / MongoDB)"]
+    end
+
+    CR --> O1
+    CR --> O2
+    SE --> O1
+    SE --> O2
+    SE --> O4
+    SE --> O5
+    ALGO --> O3
+    ALGO --> O4
+    ALGO --> O5
+    DB --> O3
+    DB --> O4
+    DB --> O5
+```
+
+### Outcome 1: Collaborative Environments & Organizational Decision-Making
+> *Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science.*
+
+- **Strategic Implementation:** Software engineering is an intrinsically collaborative enterprise requiring transparent documentation, standardized interfaces, and structured peer review frameworks. In engineering the Spring Boot microservice (Artifact 1), I established a strict interface-driven contract (`EnhancedCRUDService`) that decouples client controllers from underlying data storage mechanisms. This architectural isolation empowers multi-disciplinary teams—such as frontend mobile developers, QA engineers, and backend database administrators—to work asynchronously against well-defined contracts without blocking dependencies.
+- **Peer Code Review & Technical Leadership:** During Milestone One, I conducted a formal 15-minute video walkthrough review designed for technical management and cross-functional engineering peers. The review established transparent evaluation rubrics for code maintainability, highlighting architectural debt, algorithmic bottlenecks, and security gaps before embarking on feature enhancements. Furthermore, by structuring all repository branches with clean commit histories, modular component trees, and comprehensive documentation (`README.md`, Markdown narratives, and OpenAPI specifications), I ensure that technical and non-technical stakeholders can evaluate system capabilities and participate in informed organizational decision-making.
+
+### Outcome 2: Professional Written, Oral, and Visual Communication
+> *Design, develop, and deliver professional-quality oral, written, and visual communications that are coherent, technically sound, and appropriately adapted to specific audiences and contexts.*
+
+- **Oral Communication:** Executed a structured, professional-grade screencast walkthrough using OBS Studio and VS Code for Milestone One. The walkthrough articulated complex computer science topics—such as hash collision resolution, topological sorting deadlocks, and NoSQL operator injection—using precise industry terminology tailored to an engineering audience while maintaining conceptual accessibility for management.
+- **Written & Visual Communication:** Authored exhaustive technical narratives for each milestone detailing baseline code defects, mathematical Big-O complexity analyses, architectural trade-offs, and empirical testing methodologies. Developed visual execution diagrams, system dependency graphs, and quantitative benchmark matrices comparing latency and resource consumption across implementations. This web-hosted ePortfolio synthesizes these communications into an accessible, responsive, and aesthetically modern interface compliant with modern UI/UX principles.
+
+### Outcome 3: Algorithmic Problem Solving & Trade-off Evaluation
+> *Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices.*
+
+- **Algorithmic Refactoring (C++ Advising System):** Refactored a legacy sequential search algorithm (`std::vector<Course>`) exhibiting $O(N)$ lookup latency into a custom hash table utilizing the `djb2` bitwise hash algorithm:
+  $$\text{hash} = ((\text{hash} \ll 5) + \text{hash}) + c$$
+  Implemented separate chaining with dynamic load factor monitoring ($\alpha = \frac{N}{\text{buckets}}$). When $\alpha > 0.70$, the hash table dynamically rehashes entries into a doubled bucket array, maintaining constant-time lookup ($O(1)$) as elements scale.
+- **Graph Theory & Dependency Chains:** Solved course prerequisite sequencing by modeling the curriculum as a Directed Acyclic Graph (DAG) with an adjacency list (`CourseGraph.h`). Employed Kahn's Algorithm for Topological Sorting to resolve prerequisite chains in $O(V + E)$ linearithmic time, replacing a legacy nested loop search exhibiting quadratic $O(N^2)$ complexity.
+- **Empirical Validation:** Automated high-resolution `std::chrono` benchmarks across 1,000 queries on a 5,000-course catalog demonstrated a **99.77% reduction in query latency** (from **0.13170 ms** down to **0.00030 ms**), decisively outperforming both linear scans and standard library containers (`std::unordered_map` at 0.00110 ms).
+- **Trade-off Analysis:** Balanced computational speed against memory consumption: separate chaining introduces pointer overhead for bucket linked lists, but eliminates primary clustering and avoids catastrophic performance cliff edges. In database querying (Artifact 3), compound B-tree indexing (`idx_animal_type_breed`) increased disk storage and write latency slightly, but reduced query latency by 95.28% (**18.42 ms** down to **0.87 ms**) and slashed examined documents by 99.52% (from 10,000 down to 48), transforming an $O(N)$ collection scan (`COLLSCAN`) into an $O(\log N)$ index scan (`IXSCAN`).
+
+### Outcome 4: Innovative Techniques, Skills, and Modern Tools
+> *Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals.*
+
+- **Modern Enterprise Frameworks & Stacks:** Integrated Java 17 and Spring Boot 3 to engineer a RESTful microservice with Inversion of Control (IoC), dependency injection, and declarative Jakarta Bean Validation (`@NotNull`, `@Size`, `@Pattern`).
+- **Modern C++ & RAII Memory Discipline:** Leveraged modern C++17 standards within Visual Studio 2022, enforcing Resource Acquisition Is Initialization (RAII) memory management protocols to guarantee leak-free pointer allocation across linked hash buckets and graph adjacency lists.
+- **Automated Testing & Profiling:** Constructed automated test suites utilizing JUnit 5, Mockito mock frameworks, Python `unittest`, and MongoDB `.explain("executionStats")` profiling.
+- **Tooling Fluency:** Demonstrated fluency with industry-standard development ecosystems including Git, GitHub, Maven, PyMongo, OBS Studio, and Visual Studio Code.
+
+### Outcome 5: Defensive Security Mindset & Vulnerability Mitigation
+> *Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources.*
+
+- **NoSQL Operator Injection Mitigation:** In Artifact 3, addressed severe query document vulnerabilities where malicious inputs containing MongoDB operator keys (e.g., `{"$where": "..."}`, `{"$gt": ""}`) could bypass authentication or access restricted records. Engineered `_sanitize_query()`, a recursive query sanitization filter that inspects incoming dictionaries and enforces a strict whitelist of approved operators (`$eq`, `$in`, `$regex`), halting unauthorized requests with a custom `SecurityError` before they reach the database engine.
+- **Fail-Fast Credential Isolation:** Eliminated hardcoded fallback passwords and silent local unauthenticated connection fallbacks. Extracted all credentials into mandatory system environment variables (`AAC_MONGO_USER`, `AAC_MONGO_PASS`), implementing strict fail-fast validation in class constructors that halts execution immediately upon missing configuration. Connection strings were sanitized using `urllib.parse.quote_plus()` to prevent URI parsing truncation exploits.
+- **Algorithmic Denial-of-Service (DoS) Mitigation:** In Artifact 2, mitigated infinite recursion crashes and stack overflow vulnerabilities caused by circular prerequisite loops ($CS100 \to CS200 \to CS300 \to CS100$) by embedding cycle detection within Kahn's topological sort. Rather than crashing, the algorithm isolates deadlocked cycles defensively, alerting users to corrupted dependencies.
+- **API Boundary Protection:** In Artifact 1, fortified controller endpoints against parameter tampering and malformed payloads through strict Bean Validation, while replacing verbose stack traces with a centralized `@ControllerAdvice` handler returning sanitized error objects that eliminate information disclosure vulnerabilities.
+
+---
+
+## 3. Reflection on the Capstone Experience & Artifact Enhancements
+
+The capstone experience challenged me to synthesize theoretical principles from algorithms, software architecture, and database theory into cohesive, enterprise-ready systems. 
+
+### Artifact 1 (Software Design): Spring Boot REST Service
+Modernizing the legacy monolithic Contact Service demonstrated the immense value of clean architecture. Decoupling the controller, service interface, and data access layers transformed a rigid script into an extensible microservice capable of scaling horizontally. Implementing declarative validation at the perimeter highlighted that software security begins at the API entry point.
+
+### Artifact 2 (Algorithms): C++ Course Advising System
+Developing the custom DJB2 hash table and Directed Graph provided profound insight into data structure design. Empirical benchmarking using `std::chrono` bridged theoretical Big-O notation with concrete hardware reality, proving that algorithmic optimizations produce orders-of-magnitude improvements in real-world throughput. Implementing Kahn's algorithm reinforced the power of graph data structures for resolving real-world relational constraints.
+
+### Artifact 3 (Databases): Hardened MongoDB DAO
+Refactoring the database access layer reinforced the necessity of defense-in-depth engineering. The critical insight was recognizing that securing connection strings with URL encoding does not protect against query-level NoSQL injection; robust data layers must inspect and validate query payloads independently. Transitioning from collection scans to compound index scans demonstrated how database indexing fundamentally governs system responsiveness and operational costs.
+
+---
+
+## 4. Career Vision, Industry Realities & Future Trajectory
+
+Founding **Dangling Dice Studios L.L.C.** and releasing production software to the market underscored that real-world software engineering is governed by performance, security, and user experience. 
+
+### Emerging Technologies Impact
+- **Edge AI & Local Inference:** Running quantized Large Language Models (LLMs) and transformer architectures on consumer hardware (via NPU and Vulkan backends) represents a monumental paradigm shift. Integrating local AI capabilities into mobile applications using Flutter and native C++ allows the delivery of private, offline-first contextual experiences without recurring API subscription overhead or privacy compromises.
+- **WebAssembly (Wasm) & System Runtimes:** The emergence of WebAssembly (Wasm) and the WebAssembly System Interface (WASI) enables near-native execution of C++ algorithms inside browser and edge sandboxes. This cross-platform portability opens unprecedented opportunities for compiling high-performance data transformation and graphics engines across mobile, desktop, and web environments.
+
+### Academic & Professional Next Steps
+Following the completion of my Bachelor of Science in Computer Science in January 2027:
+- **Graduate Education:** I will begin my **Master of Science in Information Technology with a concentration in Data Analytics** at Southern New Hampshire University in March 2027 to deepen my expertise in enterprise predictive modeling, big data pipelines, and machine learning infrastructure.
+- **Industry Certifications:** I will pursue **AWS Certified Solutions Architect – Associate** to validate my distributed cloud architecture capabilities, alongside **Google Associate Android Developer** to certify my mobile engineering standards.
+- **Venture Expansion:** I will continue scaling Dangling Dice Studios L.L.C., expanding our suite of intelligent mobile applications and high-throughput data platforms.
+
+---
+
+## 5. Summary Alignment Matrix
+
+| Course Outcome | Artifact / Deliverable | Concrete Technical Evidence | Empirical / Security Impact |
+| :--- | :--- | :--- | :--- |
+| **Outcome 1: Collaborative Environments** | Spring Boot Service & Code Review | Interface abstraction (`EnhancedCRUDService`), modular MVC tiers, formal peer code review walkthrough. | Enables asynchronous multi-team development; standardized API contracts eliminate cross-team blockers. |
+| **Outcome 2: Professional Communication** | Video Review & ePortfolio Web Platform | 15-minute OBS screencast walkthrough, detailed technical narratives, benchmark tables, interactive GitHub Pages. | Delivers clear, multi-modal technical explanations adapted for managerial and engineering audiences. |
+| **Outcome 3: Algorithmic Problem Solving** | C++ Advising System & MongoDB DAO | Custom DJB2 Hash Table ($\alpha \le 0.70$), Kahn's Topological Sort Graph ($O(V+E)$), B-Tree compound index (`idx_animal_type_breed`). | **99.77% latency reduction** ($0.13170 \to 0.00030$ ms); **99.52% reduction** in scanned DB documents ($10,000 \to 48$). |
+| **Outcome 4: Innovative Tools & Techniques** | All Artifacts & Tooling Stack | Spring Boot 3, Jakarta Validation, C++17 RAII, `std::chrono`, PyMongo 4.x, MongoDB aggregation pipelines, Mockito, Git. | Applies enterprise frameworks, modern build systems (Maven), and automated profiling frameworks. |
+| **Outcome 5: Defensive Security Mindset** | Hardened DAO & Spring Boot API | Recursive NoSQL operator whitelisting (`_sanitize_query`), fail-fast env vars without fallbacks, cycle detection, DTO validation. | Defends against NoSQL operator injection, prevents circular recursion stack exhaustion, eliminates credential leaks. |
+
+---
+
+*This electronic portfolio stands as concrete evidence of my dedication to professional excellence, rigorous technical execution, and continuous learning across the discipline of Computer Science.*

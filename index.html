@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CS 499 Computer Science Capstone Professional Electronic Portfolio by Jacob Allen Yancey. Showcasing software engineering, algorithms, and database enhancements.">
+  <meta name="author" content="Jacob Allen Yancey">
+  <title>Jacob Allen Yancey | CS 499 Capstone ePortfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="site-logo" id="header-logo">
+        <div class="logo-icon">JY</div>
+        <div>
+          <span>Jacob Yancey</span>
+          <span class="logo-badge">CS 499 Capstone</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#self-assessment" class="nav-link" id="nav-sa">Self-Assessment</a></li>
+          <li><a href="#code-review" class="nav-link" id="nav-cr">Code Review</a></li>
+          <li><a href="#software-engineering" class="nav-link" id="nav-se">Software Design</a></li>
+          <li><a href="#algorithms" class="nav-link" id="nav-algo">Algorithms</a></li>
+          <li><a href="#databases" class="nav-link" id="nav-db">Databases</a></li>
+          <li><a href="#outcomes" class="nav-link" id="nav-outcomes">Outcomes</a></li>
+          <li><a href="#about" class="nav-link" id="nav-about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <a href="https://github.com/danglingdice/cs499-eportfolio" target="_blank" rel="noopener noreferrer" class="repo-btn" id="github-repo-btn">
+          <span>GitHub</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-content">
+      <div class="hero-pill">
+        <span>Southern New Hampshire University · Computer Science Capstone</span>
+      </div>
+      <h1 class="hero-title">Jacob Allen Yancey</h1>
+      <p class="hero-subtitle">Bachelor of Science in Computer Science · Electronic Portfolio</p>
+      <p class="hero-description">
+        Founder & Lead Software Engineer at <strong>Dangling Dice Studios L.L.C.</strong> Specializing in mobile application engineering, high-performance systems architecture, and distributed data platform engineering. Showcasing enterprise modernization, algorithmic optimization, and defensive database security.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag-badge">Java 17 / Spring Boot 3</span>
+        <span class="tag-badge">C++17 Algorithms & Graphs</span>
+        <span class="tag-badge">Python / MongoDB NoSQL</span>
+        <span class="tag-badge">Flutter / Dart Mobile</span>
+        <span class="tag-badge">Node.js / BullMQ Platforms</span>
+        <span class="tag-badge">Local Edge AI Inference</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#self-assessment" class="btn-primary" id="hero-btn-sa">
+          <span>Read Professional Self-Assessment</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="#code-review" class="btn-secondary" id="hero-btn-cr">
+          <span>Watch Code Review (15:02)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+        </a>
+        <a href="#software-engineering" class="btn-secondary" id="hero-btn-artifacts">
+          <span>Explore Artifact Enhancements</span>
+        </a>
+      </div>
+
+      <!-- Hero Stats Grid -->
+      <div class="hero-stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">99.77%</div>
+          <div class="stat-label">Algorithmic Latency Cut ($O(N) \to O(1)$)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">99.52%</div>
+          <div class="stat-label">Scanned DB Docs Reduction (IXSCAN)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Program Outcomes Realized (Outcomes 1–5)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3 / 3</div>
+          <div class="stat-label">Production Modernized Artifacts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Body -->
+  <main>
+
+    <!-- SECTION 1: Professional Self-Assessment -->
+    <section class="section" id="self-assessment">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Capstone Capstone Requirement</span>
+          <h2 class="section-title">Professional Self-Assessment</h2>
+          <p class="section-subtitle">
+            A comprehensive, holistic synthesis of my academic journey through the SNHU Computer Science program, demonstrating quantifiable mastery across software engineering, algorithms, database systems, and defensive security.
+          </p>
+        </div>
+
+        <div class="self-assessment-wrapper">
+          <!-- Executive Intro Card -->
+          <div class="sa-intro-box">
+            <div class="sa-intro-header">
+              <div class="sa-author-meta">
+                <h3>Jacob Allen Yancey</h3>
+                <p>Bachelor of Science in Computer Science Candidate (Jan 2027) · Founder, Dangling Dice Studios L.L.C.</p>
+              </div>
+              <a href="self-assessment/Professional_Self_Assessment.md" target="_blank" class="repo-btn" id="sa-download-md-btn">
+                <span>View Raw Markdown Document</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </a>
+            </div>
+
+            <p>
+              As the final step in my journey toward a Bachelor of Science degree in Computer Science at Southern New Hampshire University, this electronic portfolio presents a cohesive demonstration of technical maturity and engineering discipline. Over the course of my academic studies and simultaneous commercial venture founding <strong>Dangling Dice Studios L.L.C.</strong>, my development philosophy has evolved from writing basic functional syntax to engineering robust, decoupled, high-performance systems guided by empirical analysis and defensive security practices.
+            </p>
+            <p style="margin-top: 0.75rem;">
+              My specialization spans <strong>Mobile Application Engineering</strong>, <strong>High-Throughput Data Platforms</strong>, and <strong>Systems Algorithm Design</strong>. From launching a production AI calculator on the Google Play Store using Flutter, Dart, SQLite, and the Google Gemini API to building high-performance web data extraction platforms using Node.js, Playwright, Redis, and BullMQ, I have cultivated an end-to-end perspective on software delivery. Following graduation in January 2027, I will advance to a <strong>Master of Science in Information Technology with a concentration in Data Analytics</strong> at SNHU (March 2027) while pursuing <strong>AWS Certified Solutions Architect</strong> and <strong>Google Associate Android Developer</strong> certifications.
+            </p>
+
+            <div class="sa-quick-jump">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); align-self: center;">Jump To Outcome:</span>
+              <a href="#outcome-1-card" class="jump-pill">Outcome 1: Collaboration</a>
+              <a href="#outcome-2-card" class="jump-pill">Outcome 2: Communication</a>
+              <a href="#outcome-3-card" class="jump-pill">Outcome 3: Algorithmic Trade-offs</a>
+              <a href="#outcome-4-card" class="jump-pill">Outcome 4: Modern Tools</a>
+              <a href="#outcome-5-card" class="jump-pill">Outcome 5: Security Mindset</a>
+              <a href="#sa-emerging-tech" class="jump-pill">Emerging Technologies</a>
+            </div>
+          </div>
+
+          <!-- 5 Outcomes Pillar Cards -->
+          <div class="sa-outcomes-grid">
+            
+            <!-- Outcome 1 -->
+            <div class="sa-outcome-card" id="outcome-1-card">
+              <div>
+                <div class="outcome-badge-header">
+                  <span class="outcome-id-badge">Outcome 1</span>
+                  <span class="outcome-status-badge">Mastery Realized</span>
+                </div>
+                <h4 class="outcome-card-title">Collaborative Environments & Decision-Making</h4>
+                <p class="outcome-card-desc">
+                  Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science.
+                </p>
+              </div>
+              <div class="outcome-evidence-box">
+                <span class="evidence-label">Concrete Implementation Evidence:</span>
+                <p>
+                  Architected decoupled Spring Boot microservice interfaces (<code>EnhancedCRUDService</code>) separating client-side controllers from storage models, empowering frontend mobile developers and backend engineers to build asynchronously. Conducted a formal 15-minute peer code review walkthrough (Milestone One) to establish team architectural alignment and technical decision frameworks.
+                </p>
+              </div>
+            </div>
+
+            <!-- Outcome 2 -->
+            <div class="sa-outcome-card" id="outcome-2-card">
+              <div>
+                <div class="outcome-badge-header">
+                  <span class="outcome-id-badge">Outcome 2</span>
+                  <span class="outcome-status-badge">Mastery Realized</span>
+                </div>
+                <h4 class="outcome-card-title">Professional Written, Oral & Visual Communication</h4>
+                <p class="outcome-card-desc">
+                  Design, develop, and deliver professional-quality oral, written, and visual communications that are coherent, technically sound, and appropriately adapted to specific audiences and contexts.
+                </p>
+              </div>
+              <div class="outcome-evidence-box">
+                <span class="evidence-label">Concrete Implementation Evidence:</span>
+                <p>
+                  Delivered an OBS Studio video walkthrough translating algorithmic bottlenecks and NoSQL injection vulnerabilities into actionable engineering plans. Authored comprehensive technical narratives with mathematical Big-O proofs, benchmark matrices, and developed this responsive GitHub Pages ePortfolio adhering to modern UI/UX standards.
+                </p>
+              </div>
+            </div>
+
+            <!-- Outcome 3 -->
+            <div class="sa-outcome-card" id="outcome-3-card">
+              <div>
+                <div class="outcome-badge-header">
+                  <span class="outcome-id-badge">Outcome 3</span>
+                  <span class="outcome-status-badge">Mastery Realized</span>
+                </div>
+                <h4 class="outcome-card-title">Algorithmic Principles & Performance Trade-offs</h4>
+                <p class="outcome-card-desc">
+                  Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing design trade-offs.
+                </p>
+              </div>
+              <div class="outcome-evidence-box">
+                <span class="evidence-label">Concrete Implementation Evidence:</span>
+                <p>
+                  Engineered custom DJB2 hash table with separate chaining and dynamic rehashing at load factor $\alpha > 0.70$, slashing search latency by <strong>99.77%</strong> ($0.13170 \to 0.00030$ ms). Implemented Kahn's Topological Sort ($O(V+E)$) on Directed Graphs for prerequisite sequencing. Engineered MongoDB compound indexing (<code>idx_animal_type_breed</code>) reducing scanned records by <strong>99.52%</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Outcome 4 -->
+            <div class="sa-outcome-card" id="outcome-4-card">
+              <div>
+                <div class="outcome-badge-header">
+                  <span class="outcome-id-badge">Outcome 4</span>
+                  <span class="outcome-status-badge">Mastery Realized</span>
+                </div>
+                <h4 class="outcome-card-title">Innovative Techniques, Skills & Modern Tooling</h4>
+                <p class="outcome-card-desc">
+                  Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value.
+                </p>
+              </div>
+              <div class="outcome-evidence-box">
+                <span class="evidence-label">Concrete Implementation Evidence:</span>
+                <p>
+                  Leveraged modern Java 17 and Spring Boot 3 enterprise stacks, Jakarta Bean Validation annotations, C++17 RAII memory discipline, high-resolution <code>std::chrono</code> benchmarking, PyMongo 4.x aggregation pipelines, Maven build automation, and automated JUnit 5 / Mockito unit testing pipelines.
+                </p>
+              </div>
+            </div>
+
+            <!-- Outcome 5 -->
+            <div class="sa-outcome-card" id="outcome-5-card">
+              <div>
+                <div class="outcome-badge-header">
+                  <span class="outcome-id-badge">Outcome 5</span>
+                  <span class="outcome-status-badge">Mastery Realized</span>
+                </div>
+                <h4 class="outcome-card-title">Defensive Security Mindset & Vulnerability Mitigation</h4>
+                <p class="outcome-card-desc">
+                  Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and security.
+                </p>
+              </div>
+              <div class="outcome-evidence-box">
+                <span class="evidence-label">Concrete Implementation Evidence:</span>
+                <p>
+                  Engineered recursive query operator whitelisting (<code>_sanitize_query</code>) raising custom <code>SecurityError</code> to halt NoSQL injection. Enforced strict fail-fast initialization without hardcoded fallback passwords. Implemented topological cycle detection to prevent infinite recursion DoS, and sanitized REST exception outputs to eliminate information disclosure.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Emerging Technologies Synthesis -->
+          <div class="card" id="sa-emerging-tech" style="margin-top: 1.5rem;">
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.75rem; color: var(--secondary);">Emerging Technologies & Future Industry Trajectory</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+              <div>
+                <h4 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-primary);">1. Local Edge AI & Neural Inference</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                  Transitioning machine learning from remote cloud APIs to quantized local models (GGUF 4-bit/8-bit) running natively on edge NPU and Vulkan backends. Integrating local intelligence into Flutter mobile apps preserves user data privacy, guarantees offline availability, and eliminates recurring cloud token costs.
+                </p>
+              </div>
+              <div>
+                <h4 style="font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-primary);">2. WebAssembly (Wasm) & WASI Runtimes</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+                  Deploying low-level C++ algorithms and data transformation routines into sandboxed WebAssembly bytecodes. Enables near-native execution speed across cross-platform microservices and web browsers without container virtualization overhead.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Informal Code Review (Milestone One) -->
+    <section class="section" id="code-review">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Milestone One Deliverable</span>
+          <h2 class="section-title">Informal Code Review Walkthrough</h2>
+          <p class="section-subtitle">
+            A formal 15-minute peer-to-manager technical screencast evaluating baseline codebases, identifying architectural and algorithmic deficiencies, and mapping planned enhancements to course outcomes.
+          </p>
+        </div>
+
+        <div class="video-wrapper-card">
+          <!-- Video Player -->
+          <div class="video-container">
+            <video id="code-review-video" class="video-player" controls preload="metadata" poster="code-review/video_poster.jpg">
+              <source src="code-review/code_review_walkthrough.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback. Please view the video file directly at <code>code-review/code_review_walkthrough.mp4</code>.
+            </video>
+          </div>
+
+          <!-- Video Meta Bar -->
+          <div class="video-meta-bar">
+            <div class="video-meta-info">
+              <h4>Milestone One: Capstone Artifact Code Review Walkthrough</h4>
+              <p>Presenter: Jacob Allen Yancey · Tools: OBS Studio & Visual Studio Code · Duration: 15:02 · 720p HD</p>
+            </div>
+            <a href="code-review/code_review_notes.md" target="_blank" class="repo-btn" id="cr-notes-btn">
+              <span>View Review Notes (.md)</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </a>
+          </div>
+
+          <!-- Interactive Video Chapters -->
+          <div class="video-chapters-box">
+            <div class="chapters-title">
+              <span>Interactive Chapter Navigation (Click to Jump Video)</span>
+            </div>
+            <div class="chapters-grid">
+              <button type="button" class="chapter-btn active" data-time="0" id="ch-1">
+                <span class="chapter-time">00:00</span>
+                <span>1. Introduction & Scope</span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="106" id="ch-2">
+                <span class="chapter-time">01:46</span>
+                <span>2. Software Design (Contact Service)</span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="371" id="ch-3">
+                <span class="chapter-time">06:11</span>
+                <span>3. Algorithms (C++ Advising System)</span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="636" id="ch-4">
+                <span class="chapter-time">10:36</span>
+                <span>4. Databases & Security (MongoDB DAO)</span>
+              </button>
+              <button type="button" class="chapter-btn" data-time="856" id="ch-5">
+                <span class="chapter-time">14:16</span>
+                <span>5. Outcomes Alignment & Conclusion</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Code Review Findings Summary Card -->
+        <div class="card" style="margin-top: 2rem;">
+          <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Code Review Evaluation Summary</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <div>
+              <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.4rem;">Software Design Baseline Defects</h4>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+                Identified tight coupling in monolithic Java Contact Service. In-memory storage lacked persistence and thread safety; generic inline exception handling leaked internal implementation details; lack of standardized HTTP REST contracts.
+              </p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.95rem; color: var(--secondary); margin-bottom: 0.4rem;">Algorithmic Baseline Defects</h4>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+                Evaluated sequential vector search latency ($O(N)$) and nested prerequisite searching ($O(N^2)$). Diagnosed absence of circular dependency detection, leaving the curriculum advising system vulnerable to stack overflow deadlocks.
+              </p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.95rem; color: var(--accent-green); margin-bottom: 0.4rem;">Database Baseline Defects</h4>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+                Uncovered hardcoded fallback passwords and silent unauthenticated connections. Diagnosed open dictionary queries susceptible to NoSQL operator injection, unconstrained bulk mutation risks, and unindexed collection scans ($O(N)$ COLLSCAN).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Artifact 1 - Software Design and Engineering -->
+    <section class="section" id="software-engineering">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Category 1 Enhancement</span>
+          <h2 class="section-title">Software Design & Engineering</h2>
+          <p class="section-subtitle">
+            Enterprise RESTful Service & Decoupled Domain Architecture — Refactoring a legacy monolithic desktop service into an interface-driven Spring Boot 3 microservice.
+          </p>
+        </div>
+
+        <div class="artifact-card tab-container">
+          <!-- Card Header -->
+          <div class="artifact-card-header">
+            <div class="artifact-title-group">
+              <h3>Spring Boot MVC Contact & Customer REST Service</h3>
+              <div class="artifact-badges">
+                <span class="badge badge-category">Software Design & Engineering</span>
+                <span class="badge badge-course">Origin: CS 320 / CS 305</span>
+                <span class="badge badge-status">✓ Enhancement Complete</span>
+              </div>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+              <strong>Stack:</strong> Java 17 · Spring Boot 3 · Jakarta Validation · Mockito · Maven
+            </div>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="tab-nav">
+            <button type="button" class="tab-btn active" data-tab="se-narrative" id="tab-se-narrative">Narrative & Justification</button>
+            <button type="button" class="tab-btn" data-tab="se-code" id="tab-se-code">Source Code Viewer</button>
+            <button type="button" class="tab-btn" data-tab="se-architecture" id="tab-se-architecture">Architecture & Patterns</button>
+            <button type="button" class="tab-btn" data-tab="se-downloads" id="tab-se-downloads">Artifact Files</button>
+          </div>
+
+          <!-- Tab Content Panes -->
+          <div class="tab-content">
+            
+            <!-- Pane 1: Narrative -->
+            <div class="tab-pane active" data-pane="se-narrative">
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">1. Artifact Description & Origin</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                The original artifact was a standalone Java Contact Service developed in CS 320 / CS 305. The application maintained in-memory collections of contact objects (ID, names, phone numbers, addresses) and performed elementary CRUD operations. Validation was performed using inline conditional statements, and unit testing was handled via basic JUnit assertions. While functional as a standalone desktop script, the baseline code operated as a monolithic, tightly coupled system with no persistent database layer, no formal separation of concerns, and no RESTful network interface.
+              </p>
+
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Justification for ePortfolio Inclusion</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                I selected this artifact because it exemplifies enterprise software modernization: decomposing tightly coupled procedural logic into clean, modular, scalable microservice architecture. Modern enterprise engineering requires isolated service tiers, declarative perimeter validation, and automated mock testing pipelines.
+              </p>
+
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">3. Technical Enhancements Executed</h4>
+              <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
+                <li><strong>Decoupled Layered Architecture:</strong> Migrated from a monolithic class into Spring Boot MVC tiers separating <code>EnhancedCRUDController</code>, <code>EnhancedCRUDService</code> interface, and <code>Customer</code> domain entities.</li>
+                <li><strong>Declarative Perimeter Validation:</strong> Applied Jakarta Bean Validation annotations (<code>@NotNull</code>, <code>@Size</code>, <code>@Pattern</code>) to validate incoming JSON payloads before service invocation.</li>
+                <li><strong>Centralized Fault Management:</strong> Engineered <code>GlobalExceptionHandler</code> using <code>@RestControllerAdvice</code>, systematically mapping domain exceptions into RFC 7807 JSON error responses (HTTP 400, 404, 409).</li>
+                <li><strong>Dependency Injection & Mockito Testing:</strong> Utilized Spring's Inversion of Control (IoC) container to inject interface dependencies, facilitating automated unit testing using Mockito.</li>
+              </ul>
+
+              <div class="callout callout-success">
+                <strong>Course Outcomes Met:</strong>
+                <strong>Outcome 3</strong> (Algorithmic Trade-offs: concurrency vs. storage), 
+                <strong>Outcome 4</strong> (Innovative Frameworks: Spring Boot 3, Jakarta, Mockito), and 
+                <strong>Outcome 5</strong> (Defensive Security: boundary sanitization and error masking).
+              </div>
+            </div>
+
+            <!-- Pane 2: Code Viewer -->
+            <div class="tab-pane" data-pane="se-code">
+              <div class="code-viewer-container">
+                <div class="code-header-bar">
+                  <span class="code-filename">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                    EnhancedCRUDController.java (Spring Boot 3 REST Endpoint)
+                  </span>
+                  <button type="button" class="copy-code-btn" id="copy-se-btn" data-copy-target="code-se-content">Copy Code</button>
+                </div>
+                <div class="code-scroll-pane">
+<pre id="code-se-content"><code class="language-java">package com.twk.restservice.enhanced.controller;
+
+import com.twk.restservice.enhanced.model.Customer;
+import com.twk.restservice.enhanced.service.EnhancedCRUDService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v2/customers")
+public class EnhancedCRUDController {
+
+    private final EnhancedCRUDService customerService;
+
+    // Dependency Injection via constructor
+    public EnhancedCRUDController(EnhancedCRUDService customerService) {
+        this.customerService = customerService;
+    }
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;Customer&gt;&gt; getAllCustomers() {
+        return ResponseEntity.ok(customerService.getAllCustomers());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Customer&gt; getCustomerById(@PathVariable String id) {
+        return ResponseEntity.ok(customerService.getCustomerById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Customer&gt; createCustomer(@RequestBody Customer customer) {
+        Customer created = customerService.createCustomer(customer);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;Customer&gt; updateCustomer(@PathVariable String id, @RequestBody Customer customer) {
+        return ResponseEntity.ok(customerService.updateCustomer(id, customer));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; deleteCustomer(@PathVariable String id) {
+        customerService.deleteCustomer(id);
+        return ResponseEntity.noContent().build();
+    }
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Architecture -->
+            <div class="tab-pane" data-pane="se-architecture">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Enterprise Layered Architecture Overview</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+                By enforcing Inversion of Control (IoC), the application decouples external HTTP request representations from internal business entities. Below is the structural tier arrangement:
+              </p>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--primary);">
+                  <h5 style="color: var(--primary); margin-bottom: 0.35rem;">API Controller Tier</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Maps HTTP endpoints under <code>/api/v2/customers</code>, enforcing input boundary validation and returning standardized HTTP response entities.</p>
+                </div>
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
+                  <h5 style="color: var(--secondary); margin-bottom: 0.35rem;">Service Interface Tier</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Interface contract (<code>EnhancedCRUDService</code>) defining business logic rules, independent of data persistence implementations.</p>
+                </div>
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--accent-green);">
+                  <h5 style="color: var(--accent-green); margin-bottom: 0.35rem;">Domain Model & Concurrency</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Thread-safe state management utilizing <code>ConcurrentHashMap</code>, ensuring reliable multi-threaded memory access.</p>
+                </div>
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--accent-amber);">
+                  <h5 style="color: var(--accent-amber); margin-bottom: 0.35rem;">Global Exception Advice</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Centralized <code>@RestControllerAdvice</code> intercepting unhandled errors, transforming them into structured JSON error models.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Downloads -->
+            <div class="tab-pane" data-pane="se-downloads">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Artifact Repository Files</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                All source files, unit tests, and written narrative documents are hosted directly in the repository:
+              </p>
+              <ul style="line-height: 1.8; font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.5rem;">
+                <li><a href="artifacts/software-engineering/narrative/CS499_Software_Engineering_Narrative.md" target="_blank">CS499_Software_Engineering_Narrative.md</a> (Written Enhancement Narrative)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/controller/EnhancedCRUDController.java" target="_blank">EnhancedCRUDController.java</a> (REST Controller)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/service/EnhancedCRUDService.java" target="_blank">EnhancedCRUDService.java</a> (Service Interface)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/service/EnhancedCRUDServiceImpl.java" target="_blank">EnhancedCRUDServiceImpl.java</a> (Service Implementation)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/exception/GlobalExceptionHandler.java" target="_blank">GlobalExceptionHandler.java</a> (Exception Handler)</li>
+                <li><a href="artifacts/software-engineering/baseline/ContactService.java" target="_blank">ContactService.java</a> (CS 320 Baseline Implementation)</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Artifact 2 - Algorithms and Data Structures -->
+    <section class="section" id="algorithms">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Category 2 Enhancement</span>
+          <h2 class="section-title">Algorithms & Data Structures</h2>
+          <p class="section-subtitle">
+            High-Performance DJB2 Dynamic Hash Table & Kahn's Topological Sort Directed Graph — Slashing lookup latency by 99.77% and eliminating circular prerequisite deadlocks.
+          </p>
+        </div>
+
+        <div class="artifact-card tab-container">
+          <!-- Card Header -->
+          <div class="artifact-card-header">
+            <div class="artifact-title-group">
+              <h3>C++ Academic Course Advising & Prerequisite Sequencing System</h3>
+              <div class="artifact-badges">
+                <span class="badge badge-category">Algorithms & Data Structures</span>
+                <span class="badge badge-course">Origin: CS 300</span>
+                <span class="badge badge-status">✓ Enhancement Complete</span>
+              </div>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+              <strong>Stack:</strong> C++17 · STL Containers · std::chrono · Visual Studio 2022
+            </div>
+          </div>
+
+          <!-- Benchmark Spotlight Bar -->
+          <div style="padding: 1.5rem 2.25rem 0; background: var(--bg-card);">
+            <div class="chart-row">
+              <div class="chart-label-group">
+                <span>Search Lookup Execution Latency (5,000 Records)</span>
+                <span style="color: var(--accent-green); font-weight: 700;">99.77% Faster than Baseline</span>
+              </div>
+              <div class="bar-chart-container" style="margin: 0.75rem 0 1rem;">
+                <div class="chart-row">
+                  <div class="chart-label-group">
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Legacy std::vector Linear Search: 0.13170 ms (100% baseline latency)</span>
+                  </div>
+                  <div class="chart-bar-bg"><div class="chart-bar-fill red" style="width: 100%;">0.13170 ms</div></div>
+                </div>
+                <div class="chart-row">
+                  <div class="chart-label-group">
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Standard STL std::unordered_map: 0.00110 ms (0.83% of baseline)</span>
+                  </div>
+                  <div class="chart-bar-bg"><div class="chart-bar-fill blue" style="width: 20%;">0.00110 ms</div></div>
+                </div>
+                <div class="chart-row">
+                  <div class="chart-label-group">
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Custom EnhancedHashTable (DJB2 + Dynamic Rehash): 0.00030 ms (0.23% of baseline)</span>
+                  </div>
+                  <div class="chart-bar-bg"><div class="chart-bar-fill green" style="width: 8%;">0.00030 ms</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="tab-nav">
+            <button type="button" class="tab-btn active" data-tab="algo-narrative" id="tab-algo-narrative">Narrative & Justification</button>
+            <button type="button" class="tab-btn" data-tab="algo-benchmarks" id="tab-algo-benchmarks">Empirical Benchmarks</button>
+            <button type="button" class="tab-btn" data-tab="algo-code" id="tab-algo-code">Source Code Viewer</button>
+            <button type="button" class="tab-btn" data-tab="algo-graph" id="tab-algo-graph">Graph & Kahn's Algorithm</button>
+            <button type="button" class="tab-btn" data-tab="algo-downloads" id="tab-algo-downloads">Artifact Files</button>
+          </div>
+
+          <!-- Tab Content Panes -->
+          <div class="tab-content">
+            
+            <!-- Pane 1: Narrative -->
+            <div class="tab-pane active" data-pane="algo-narrative">
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">1. Artifact Description & Origin</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Originally developed in CS 300 (Data Structures and Algorithms), the Course Advising System loaded academic course catalogs from CSV files and allowed advisors to look up course details and verify prerequisite dependencies. However, the original code relied entirely on a single sequential container (<code>std::vector&lt;Course&gt;</code>), forcing linear scanning ($O(N)$) for every lookup and nested loops ($O(N^2)$) for prerequisite verification. Furthermore, circular prerequisites caused infinite loops and stack exhaustion.
+              </p>
+
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements Executed</h4>
+              <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
+                <li><strong>Custom Dynamic Hash Table:</strong> Implemented <code>EnhancedHashTable</code> using the bitwise <code>djb2</code> hash function and separate chaining linked buckets. Monitored load factor ($\alpha = \frac{N}{\text{buckets}}$) and automated dynamic rehashing whenever $\alpha > 0.70$, doubling capacity and redistributing entries to preserve $O(1)$ average-case latency.</li>
+                <li><strong>Directed Graph & Kahn's Topological Sort:</strong> Modeled curriculum prerequisites as a Directed Acyclic Graph (DAG) with adjacency lists. Applied Kahn's Algorithm using vertex in-degrees to sequence courses in $O(V+E)$ time.</li>
+                <li><strong>Cycle Deadlock Mitigation:</strong> Detected circular dependencies ($CS100 \to CS200 \to CS300 \to CS100$) by verifying processed vertices against $|V|$, safely reporting cycle deadlocks without crashing.</li>
+                <li><strong>Automated Unit & Stress Verification:</strong> Constructed <code>runEdgeCaseTests()</code> and <code>runBenchmarkSuite()</code> directly inside <code>HashTable.cpp</code>.</li>
+              </ul>
+
+              <div class="callout callout-success">
+                <strong>Course Outcomes Met:</strong>
+                <strong>Outcome 3</strong> (Algorithmic Principles: 99.77% speedup), 
+                <strong>Outcome 4</strong> (Innovative Techniques: C++17 RAII, djb2, std::chrono), and 
+                <strong>Outcome 5</strong> (Security Mindset: cycle deadlock isolation to prevent recursion Denial-of-Service).
+              </div>
+            </div>
+
+            <!-- Pane 2: Benchmarks -->
+            <div class="tab-pane" data-pane="algo-benchmarks">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Empirical Lookup Performance Matrix (5,000 Records)</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                High-resolution timers (<code>std::chrono</code>) executed 1,000 search iterations against a synthetic dataset of 5,000 course records:
+              </p>
+
+              <div class="data-table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Implementation</th>
+                      <th>Theoretical Complexity</th>
+                      <th>Empirical Lookup Time</th>
+                      <th>Final Load Factor ($\alpha$)</th>
+                      <th>Verification Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>std::vector&lt;Course&gt; (Baseline)</strong></td>
+                      <td>$O(N)$ Linear</td>
+                      <td><strong>0.13170 ms</strong></td>
+                      <td>N/A</td>
+                      <td><span class="badge badge-course">Linear Degradation Baseline</span></td>
+                    </tr>
+                    <tr style="background: rgba(16, 185, 129, 0.06);">
+                      <td><strong>Custom EnhancedHashTable</strong></td>
+                      <td><strong>$O(1)$ avg</strong></td>
+                      <td><strong style="color: var(--accent-green);">0.00030 ms</strong></td>
+                      <td><strong>0.38300</strong></td>
+                      <td><span class="badge badge-status">[PASS] 99.77% Latency Reduction</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>std::unordered_map (STL)</strong></td>
+                      <td>$O(1)$ avg</td>
+                      <td>0.00110 ms</td>
+                      <td>STL Controlled</td>
+                      <td><span class="badge badge-category">[PASS] Standard Library Comparison</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>CourseGraph (Kahn's Sort)</strong></td>
+                      <td>$O(V + E)$</td>
+                      <td>Linearithmic</td>
+                      <td>Adjacency List</td>
+                      <td><span class="badge badge-status">[PASS] Cycle & Uniqueness Evaluated</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Pane 3: Code Viewer -->
+            <div class="tab-pane" data-pane="algo-code">
+              <div class="code-viewer-container">
+                <div class="code-header-bar">
+                  <span class="code-filename">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                    EnhancedHashTable.h (DJB2 Dynamic Hashing & Separate Chaining)
+                  </span>
+                  <button type="button" class="copy-code-btn" id="copy-algo-btn" data-copy-target="code-algo-content">Copy Code</button>
+                </div>
+                <div class="code-scroll-pane">
+<pre id="code-algo-content"><code class="language-cpp">#ifndef ENHANCED_HASH_TABLE_H
+#define ENHANCED_HASH_TABLE_H
+
+#include "Course.h"
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;chrono&gt;
+
+class EnhancedHashTable {
+private:
+    struct Node {
+        Course course;
+        Node* next;
+        Node(const Course&amp; c) : course(c), next(nullptr) {}
+    };
+
+    std::vector&lt;Node*&gt; buckets;
+    size_t tableSize;
+    size_t numElements;
+    float maxLoadFactor;
+
+    // DJB2 Hash Algorithm: uniform bit distribution on course keys
+    size_t hashFunction(const std::string&amp; key) const {
+        unsigned long hash = 5381;
+        for (char c : key) {
+            hash = ((hash &lt;&lt; 5) + hash) + c; // hash * 33 + c
+        }
+        return hash % tableSize;
+    }
+
+    // Dynamic Rehashing: triggered when load factor exceeds threshold
+    void rehash() {
+        size_t oldSize = tableSize;
+        tableSize *= 2;
+        std::vector&lt;Node*&gt; newBuckets(tableSize, nullptr);
+
+        for (size_t i = 0; i &lt; oldSize; ++i) {
+            Node* current = buckets[i];
+            while (current != nullptr) {
+                Node* nextNode = current-&gt;next;
+                size_t newIndex = hashFunction(current-&gt;course.courseId);
+                current-&gt;next = newBuckets[newIndex];
+                newBuckets[newIndex] = current;
+                current = nextNode;
+            }
+        }
+        buckets = std::move(newBuckets);
+    }
+
+public:
+    EnhancedHashTable(size_t initialSize = 17, float loadFactor = 0.70f)
+        : tableSize(initialSize), numElements(0), maxLoadFactor(loadFactor) {
+        buckets.resize(tableSize, nullptr);
+    }
+
+    void insert(const Course&amp; course) {
+        if ((float)(numElements + 1) / tableSize &gt; maxLoadFactor) {
+            rehash();
+        }
+        size_t index = hashFunction(course.courseId);
+        Node* newNode = new Node(course);
+        newNode-&gt;next = buckets[index];
+        buckets[index] = newNode;
+        numElements++;
+    }
+
+    Course* search(const std::string&amp; courseId) const {
+        size_t index = hashFunction(courseId);
+        Node* current = buckets[index];
+        while (current != nullptr) {
+            if (current-&gt;course.courseId == courseId) {
+                return &amp;(current-&gt;course);
+            }
+            current = current-&gt;next;
+        }
+        return nullptr; // Safe nullptr on missing key
+    }
+};
+
+#endif</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Graph Theory -->
+            <div class="tab-pane" data-pane="algo-graph">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Kahn's Topological Sort & Cycle Detection Logic</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+                Prerequisite chains are modeled as an adjacency-list Directed Graph ($G = (V, E)$). Kahn's Algorithm calculates vertex in-degrees and iteratively enqueues zero-in-degree courses:
+              </p>
+
+              <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 1rem;">
+                <ol style="padding-left: 1.5rem;">
+                  <li><strong>In-Degree Calculation:</strong> Count prerequisites for each course (e.g., <code>inDegree[CS300] = 2</code>).</li>
+                  <li><strong>Zero-Degree Enqueue:</strong> Enqueue all foundational courses with <code>inDegree == 0</code> into a processing queue.</li>
+                  <li><strong>Iterative Traversal:</strong> Pop course, append to recommended sequence, and decrement in-degrees of dependent child courses.</li>
+                  <li><strong>Deadlock Evaluation:</strong> If total sequenced courses $\neq |V|$, circular dependencies exist. The system isolates the cycle and sets <code>hasCycle = true</code> rather than crashing in an infinite loop.</li>
+                  <li><strong>Schedule Uniqueness Flag:</strong> Evaluates parallel branches to explicitly flag whether a sequence represents an uniquely optimal path (<code>isUniqueSchedule</code>).</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Pane 5: Downloads -->
+            <div class="tab-pane" data-pane="algo-downloads">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Artifact Repository Files</h4>
+              <ul style="line-height: 1.8; font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.5rem;">
+                <li><a href="artifacts/algorithms/narrative/CS499_Algorithms_Data_Structures_Narrative.md" target="_blank">CS499_Algorithms_Data_Structures_Narrative.md</a> (Written Enhancement Narrative)</li>
+                <li><a href="artifacts/algorithms/enhanced/EnhancedHashTable.h" target="_blank">EnhancedHashTable.h</a> (DJB2 Hash Table with Dynamic Rehashing)</li>
+                <li><a href="artifacts/algorithms/enhanced/CourseGraph.h" target="_blank">CourseGraph.h</a> (Topological Sort Graph & Cycle Detector)</li>
+                <li><a href="artifacts/algorithms/enhanced/HashTable.cpp" target="_blank">HashTable.cpp</a> (Unit Tests & Empirical Benchmark Suite)</li>
+                <li><a href="artifacts/algorithms/baseline/HashTable_Original.cpp" target="_blank">HashTable_Original.cpp</a> (CS 300 Baseline Linear Vector Implementation)</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Artifact 3 - Databases -->
+    <section class="section" id="databases">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Category 3 Enhancement</span>
+          <h2 class="section-title">Databases & Defensive Security</h2>
+          <p class="section-subtitle">
+            Hardened NoSQL Data Access Object (DAO) & Empirical Query Profiling Suite — Eliminating NoSQL operator injection and transitioning to compound index scans ($O(\log N)$ IXSCAN).
+          </p>
+        </div>
+
+        <div class="artifact-card tab-container">
+          <!-- Card Header -->
+          <div class="artifact-card-header">
+            <div class="artifact-title-group">
+              <h3>Austin Animal Center MongoDB DAO & Automated Profiling Suite</h3>
+              <div class="artifact-badges">
+                <span class="badge badge-category">Databases</span>
+                <span class="badge badge-course">Origin: CS 340</span>
+                <span class="badge badge-status">✓ Enhancement Complete</span>
+              </div>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+              <strong>Stack:</strong> Python 3.10+ · PyMongo 4.x · MongoDB Enterprise · unittest · Logging
+            </div>
+          </div>
+
+          <!-- Profiling Spotlight Bar -->
+          <div style="padding: 1.5rem 2.25rem 0; background: var(--bg-card);">
+            <div class="chart-row">
+              <div class="chart-label-group">
+                <span>Database Query Planner Winning Stage (.explain("executionStats"))</span>
+                <span style="color: var(--accent-green); font-weight: 700;">99.52% Reduction in Scanned Documents</span>
+              </div>
+              <div class="bar-chart-container" style="margin: 0.75rem 0 1rem;">
+                <div class="chart-row">
+                  <div class="chart-label-group">
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Baseline COLLSCAN: 10,000 documents examined (18.42 ms execution latency)</span>
+                  </div>
+                  <div class="chart-bar-bg"><div class="chart-bar-fill red" style="width: 100%;">10,000 Docs Scanned</div></div>
+                </div>
+                <div class="chart-row">
+                  <div class="chart-label-group">
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Enhanced IXSCAN (idx_animal_type_breed): 48 documents examined (0.87 ms latency)</span>
+                  </div>
+                  <div class="chart-bar-bg"><div class="chart-bar-fill green" style="width: 5%;">48 Docs</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="tab-nav">
+            <button type="button" class="tab-btn active" data-tab="db-narrative" id="tab-db-narrative">Narrative & Justification</button>
+            <button type="button" class="tab-btn" data-tab="db-code" id="tab-db-code">Source Code Viewer</button>
+            <button type="button" class="tab-btn" data-tab="db-security" id="tab-db-security">Defensive Security Architecture</button>
+            <button type="button" class="tab-btn" data-tab="db-downloads" id="tab-db-downloads">Artifact Files</button>
+          </div>
+
+          <!-- Tab Content Panes -->
+          <div class="tab-content">
+            
+            <!-- Pane 1: Narrative -->
+            <div class="tab-pane active" data-pane="db-narrative">
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">1. Artifact Description & Origin</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Originally developed in CS 340 (Client/Server Development), the Data Access Object (<code>crudmodule.py</code>) interfaced a Python/Dash web dashboard with a MongoDB database for the Austin Animal Center (AAC) shelter dataset. While basic CRUD methods existed, the baseline module contained dangerous security anti-patterns: hardcoded fallback passwords, silent unauthenticated connection fallbacks, open dictionary queries vulnerable to NoSQL operator injection, and unindexed collection scans.
+              </p>
+
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements Executed</h4>
+              <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
+                <li><strong>NoSQL Operator Whitelisting (<code>_sanitize_query</code>):</strong> Recursively inspects incoming query dictionaries and restricts allowed operators strictly to <code>$eq</code>, <code>$in</code>, and <code>$regex</code>. Injections of unapproved operators (e.g., <code>$where</code>, <code>$gt</code>, <code>$ne</code>) immediately trigger a custom <code>SecurityError</code>.</li>
+                <li><strong>Strict Fail-Fast Credential Isolation:</strong> Abstracted all credentials into mandatory system environment variables (<code>AAC_MONGO_USER</code>, <code>AAC_MONGO_PASS</code>) with zero fallback tolerance, validating credentials via URL-encoding and an authenticated ping command.</li>
+                <li><strong>Bulk Mutation Operational Guardrails:</strong> Required an explicit <code>multi=True</code> flag for multi-document operations and rejected empty query filters (<code>{}</code>) to prevent accidental collection-wide deletions.</li>
+                <li><strong>Compound Indexing & Aggregation:</strong> Engineered compound index <code>idx_animal_type_breed</code> and built multi-stage aggregation pipelines (<code>$match</code>, <code>$group</code>, <code>$sort</code>, <code>$limit</code>).</li>
+                <li><strong>Automated Profiling Suite:</strong> Built <code>test_database_enhancements.py</code> running <code>.explain("executionStats")</code> to verify <code>IXSCAN</code> query planner selection.</li>
+              </ul>
+
+              <div class="callout callout-success">
+                <strong>Course Outcomes Met:</strong>
+                <strong>Outcome 3</strong> (Algorithmic Trade-offs: B-tree compound indexing), 
+                <strong>Outcome 4</strong> (Innovative Tools: PyMongo 4.x, execution plan profiling), and 
+                <strong>Outcome 5</strong> (Security Mindset: NoSQL injection mitigation and fail-fast authentication).
+              </div>
+            </div>
+
+            <!-- Pane 2: Code Viewer -->
+            <div class="tab-pane" data-pane="db-code">
+              <div class="code-viewer-container">
+                <div class="code-header-bar">
+                  <span class="code-filename">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                    Enhanced_CRUD_Python_Module.py (Hardened AnimalShelter DAO)
+                  </span>
+                  <button type="button" class="copy-code-btn" id="copy-db-btn" data-copy-target="code-db-content">Copy Code</button>
+                </div>
+                <div class="code-scroll-pane">
+<pre id="code-db-content"><code class="language-python">import os
+import logging
+from urllib.parse import quote_plus
+from pymongo import MongoClient
+from pymongo.errors import ConnectionFailure, PyMongoError
+
+class SecurityError(Exception):
+    """Custom domain exception raised when a security violation or NoSQL injection is detected."""
+    pass
+
+class AnimalShelterDAO:
+    # Approved operator whitelist to safeguard against NoSQL injection
+    ALLOWED_OPERATORS = {"$eq", "$in", "$regex"}
+
+    def __init__(self):
+        """Strict fail-fast initialization from system environment variables."""
+        user = os.environ.get("AAC_MONGO_USER")
+        password = os.environ.get("AAC_MONGO_PASS")
+        host = os.environ.get("AAC_MONGO_HOST", "localhost")
+        port = int(os.environ.get("AAC_MONGO_PORT", 27017))
+        db_name = os.environ.get("AAC_MONGO_DB", "aac")
+        col_name = os.environ.get("AAC_MONGO_COL", "animals")
+
+        if not user or not password:
+            raise ValueError("Strict security: AAC_MONGO_USER and AAC_MONGO_PASS environment variables must be defined.")
+
+        # URL-encode credentials to prevent connection string parsing exploits
+        encoded_user = quote_plus(user)
+        encoded_pass = quote_plus(password)
+        uri = f"mongodb://{encoded_user}:{encoded_pass}@{host}:{port}/?authSource=admin"
+
+        try:
+            self.client = MongoClient(uri, serverSelectionTimeoutMS=3000)
+            self.client.admin.command('ping') # Authenticated liveness verification
+            self.db = self.client[db_name]
+            self.collection = self.db[col_name]
+        except ConnectionFailure as e:
+            raise RuntimeError(f"Database authentication failure: {e}")
+
+    def _sanitize_query(self, query):
+        """Recursively validates query dictionaries, blocking unapproved MongoDB operators."""
+        if not isinstance(query, dict):
+            return query
+        for key, value in query.items():
+            if key.startswith("$") and key not in self.ALLOWED_OPERATORS:
+                raise SecurityError(f"Security Alert: Unauthorized NoSQL operator '{key}' detected.")
+            if isinstance(value, dict):
+                self._sanitize_query(value)
+            elif isinstance(value, list):
+                for item in value:
+                    if isinstance(item, dict):
+                        self._sanitize_query(item)
+        return query
+
+    def read(self, query=None):
+        query = query or {}
+        sanitized = self._sanitize_query(query)
+        cursor = self.collection.find(sanitized)
+        return list(cursor)
+
+    def delete(self, query, multi=False):
+        if not query or query == {}:
+            raise ValueError("Operational Guardrail: Empty delete query blocked to prevent data loss.")
+        sanitized = self._sanitize_query(query)
+        if multi:
+            result = self.collection.delete_many(sanitized)
+        else:
+            result = self.collection.delete_one(sanitized)
+        return result.deleted_count</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Security Architecture -->
+            <div class="tab-pane" data-pane="db-security">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Defense-in-Depth NoSQL Security Model</h4>
+              <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+                Securing a NoSQL database requires multiple coordinated defense barriers. Below is the multi-layer security architecture implemented:
+              </p>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--accent-rose);">
+                  <h5 style="color: var(--accent-rose); margin-bottom: 0.35rem;">Operator Whitelisting</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Only <code>$eq</code>, <code>$in</code>, and <code>$regex</code> are permitted. Unapproved operators (such as <code>$where</code>, <code>$gt</code>, <code>$expr</code>) raise <code>SecurityError</code>, halting query execution.</p>
+                </div>
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--accent-amber);">
+                  <h5 style="color: var(--accent-amber); margin-bottom: 0.35rem;">Zero Fallback Configuration</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Removed hardcoded passwords and unauthenticated local fallbacks. Missing environment variables cause immediate fail-fast termination.</p>
+                </div>
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
+                  <h5 style="color: var(--secondary); margin-bottom: 0.35rem;">URI Credential Encoding</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Special characters in credentials are sanitized via <code>urllib.parse.quote_plus()</code>, preventing connection URI parsing exploits.</p>
+                </div>
+                <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--accent-green);">
+                  <h5 style="color: var(--accent-green); margin-bottom: 0.35rem;">Bulk Mutation Guardrails</h5>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Single-document operations are mandatory by default; multi-document operations require explicit <code>multi=True</code> flags; empty queries are rejected.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Downloads -->
+            <div class="tab-pane" data-pane="db-downloads">
+              <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Artifact Repository Files</h4>
+              <ul style="line-height: 1.8; font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.5rem;">
+                <li><a href="artifacts/databases/narrative/CS499_Databases_Narrative.md" target="_blank">CS499_Databases_Narrative.md</a> (Written Enhancement Narrative)</li>
+                <li><a href="artifacts/databases/enhanced/Enhanced_CRUD_Python_Module.py" target="_blank">Enhanced_CRUD_Python_Module.py</a> (Hardened NoSQL DAO)</li>
+                <li><a href="artifacts/databases/enhanced/test_database_enhancements.py" target="_blank">test_database_enhancements.py</a> (Index Profiling & Injection Test Suite)</li>
+                <li><a href="artifacts/databases/baseline/CRUD_Python_Module_baseline.py" target="_blank">CRUD_Python_Module_baseline.py</a> (CS 340 Baseline Implementation)</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Outcomes Alignment Matrix -->
+    <section class="section" id="outcomes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Evaluation Rubric Mapping</span>
+          <h2 class="section-title">Course Outcomes Alignment Matrix</h2>
+          <p class="section-subtitle">
+            An interactive matrix demonstrating how each of the five SNHU Computer Science program outcomes is fulfilled through completed code enhancements, empirical testing, and professional documentation.
+          </p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="matrix-controls">
+          <div class="matrix-filter-btns">
+            <button type="button" class="matrix-filter-btn active" data-filter="all">All Outcomes (5)</button>
+            <button type="button" class="matrix-filter-btn" data-filter="outcome-1">Outcome 1</button>
+            <button type="button" class="matrix-filter-btn" data-filter="outcome-2">Outcome 2</button>
+            <button type="button" class="matrix-filter-btn" data-filter="outcome-3">Outcome 3</button>
+            <button type="button" class="matrix-filter-btn" data-filter="outcome-4">Outcome 4</button>
+            <button type="button" class="matrix-filter-btn" data-filter="outcome-5">Outcome 5</button>
+          </div>
+          <div class="matrix-search-box">
+            <input type="text" id="outcome-search-input" class="matrix-search-input" placeholder="Search criteria, tools, or metrics..." aria-label="Search Outcomes">
+          </div>
+        </div>
+
+        <!-- Outcomes Cards Grid -->
+        <div class="outcomes-cards-grid">
+          
+          <!-- Outcome 1 Card -->
+          <div class="outcome-full-card" data-outcome="outcome-1">
+            <div class="outcome-full-header">
+              <span class="outcome-id-badge">Outcome 1</span>
+              <span class="outcome-status-badge">Mastery Confirmed</span>
+            </div>
+            <h3 class="outcome-full-title">Collaborative Environments & Organizational Decision Making</h3>
+            <p class="outcome-full-desc">
+              Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science.
+            </p>
+            <div class="evidence-subgrid">
+              <div class="evidence-item">
+                <h5>Primary Artifacts</h5>
+                <p>Spring Boot MVC Service & Code Review Walkthrough (Milestone One)</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Technical Evidence</h5>
+                <p>Designed clean interface contracts (<code>EnhancedCRUDService</code>) that isolate controllers from storage implementations. Created structured Git repository branch layouts and comprehensive technical documentation enabling asynchronous team workflows.</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Measurable Impact</h5>
+                <p>Empowers cross-functional teams (mobile frontend, backend, QA) to build against well-defined contracts without blocking dependencies; peer code review protocols foster collective technical alignment.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outcome 2 Card -->
+          <div class="outcome-full-card" data-outcome="outcome-2">
+            <div class="outcome-full-header">
+              <span class="outcome-id-badge">Outcome 2</span>
+              <span class="outcome-status-badge">Mastery Confirmed</span>
+            </div>
+            <h3 class="outcome-full-title">Professional Written, Oral & Visual Communications</h3>
+            <p class="outcome-full-desc">
+              Design, develop, and deliver professional-quality oral, written, and visual communications that are coherent, technically sound, and appropriately adapted to specific audiences and contexts.
+            </p>
+            <div class="evidence-subgrid">
+              <div class="evidence-item">
+                <h5>Primary Artifacts</h5>
+                <p>15-Minute Screencast Walkthrough & GitHub Pages Interactive ePortfolio</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Technical Evidence</h5>
+                <p>Recorded and edited an OBS Studio code review video targeting peer engineers and managers. Authored rigorous technical narratives with Big-O proofs, execution plans, and built this responsive, accessible ePortfolio web application.</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Measurable Impact</h5>
+                <p>Delivers multi-modal technical communication bridging high-level architectural summaries with concrete line-by-line source code evaluations and empirical benchmark charts.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outcome 3 Card -->
+          <div class="outcome-full-card" data-outcome="outcome-3">
+            <div class="outcome-full-header">
+              <span class="outcome-id-badge">Outcome 3</span>
+              <span class="outcome-status-badge">Mastery Confirmed</span>
+            </div>
+            <h3 class="outcome-full-title">Algorithmic Principles & Performance Trade-offs</h3>
+            <p class="outcome-full-desc">
+              Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices.
+            </p>
+            <div class="evidence-subgrid">
+              <div class="evidence-item">
+                <h5>Primary Artifacts</h5>
+                <p>C++ Course Advising System & MongoDB Compound Index Profiling Suite</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Technical Evidence</h5>
+                <p>Refactored $O(N)$ linear search into custom dynamic DJB2 hash table ($O(1)$) with $\alpha > 0.70$ load factor rehashing. Built Kahn's Topological Sort ($O(V+E)$) on Directed Graphs for prerequisite sequencing. Created compound index (<code>idx_animal_type_breed</code>) in MongoDB.</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Measurable Impact</h5>
+                <p><strong>99.77% reduction in lookup latency</strong> ($0.13170 \to 0.00030$ ms); <strong>99.52% reduction in scanned database documents</strong> (10,000 docs $\to$ 48 docs) converting COLLSCAN to IXSCAN.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outcome 4 Card -->
+          <div class="outcome-full-card" data-outcome="outcome-4">
+            <div class="outcome-full-header">
+              <span class="outcome-id-badge">Outcome 4</span>
+              <span class="outcome-status-badge">Mastery Confirmed</span>
+            </div>
+            <h3 class="outcome-full-title">Innovative Techniques, Skills & Modern Tooling</h3>
+            <p class="outcome-full-desc">
+              Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals.
+            </p>
+            <div class="evidence-subgrid">
+              <div class="evidence-item">
+                <h5>Primary Artifacts</h5>
+                <p>All Three Modernized Artifacts & Tooling Stack</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Technical Evidence</h5>
+                <p>Integrated Spring Boot 3 with Jakarta Bean Validation and Mockito; enforced C++17 RAII memory discipline; executed high-resolution timing via <code>std::chrono</code>; developed PyMongo aggregation pipelines and automated <code>.explain("executionStats")</code> profiling suites.</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Measurable Impact</h5>
+                <p>Transformed fragmented academic prototypes into production-grade systems adhering to enterprise frameworks, automated build tooling (Maven), and modern CI/CD patterns.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outcome 5 Card -->
+          <div class="outcome-full-card" data-outcome="outcome-5">
+            <div class="outcome-full-header">
+              <span class="outcome-id-badge">Outcome 5</span>
+              <span class="outcome-status-badge">Mastery Confirmed</span>
+            </div>
+            <h3 class="outcome-full-title">Defensive Security Mindset & Vulnerability Mitigation</h3>
+            <p class="outcome-full-desc">
+              Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources.
+            </p>
+            <div class="evidence-subgrid">
+              <div class="evidence-item">
+                <h5>Primary Artifacts</h5>
+                <p>Hardened MongoDB DAO & Spring Boot REST API Boundary</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Technical Evidence</h5>
+                <p>Engineered recursive operator whitelisting (<code>_sanitize_query</code>) raising <code>SecurityError</code> against NoSQL injection; eliminated hardcoded credentials in favor of fail-fast environment variables; prevented circular prerequisite recursion DoS via cycle detection; sanitized REST error responses.</p>
+              </div>
+              <div class="evidence-item">
+                <h5>Measurable Impact</h5>
+                <p>Protects database layers against unauthorized data exfiltration; eliminates credential leakage in code repositories; defends applications against algorithmic Denial of Service and information disclosure.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: About the Author -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Professional Profile</span>
+          <h2 class="section-title">About Jacob Allen Yancey</h2>
+          <p class="section-subtitle">
+            Software Engineer, Systems Architect, and Founder of Dangling Dice Studios L.L.C.
+          </p>
+        </div>
+
+        <div class="author-profile-card">
+          <div class="author-avatar-box">
+            <div class="avatar-placeholder">JY</div>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.25rem;">Jacob Allen Yancey</h3>
+            <p class="author-role-title">Founder & Lead Software Engineer</p>
+            <p class="author-org">Dangling Dice Studios L.L.C.</p>
+            <div style="margin-top: 1.25rem;">
+              <a href="https://github.com/danglingdice" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 0.5rem 1rem;">
+                GitHub Profile
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 1.2rem; margin-bottom: 0.75rem;">Academic & Professional Journey</h4>
+            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              I am completing my Bachelor of Science in Computer Science at Southern New Hampshire University in January 2027. My engineering passion centers on building resilient, performant client-server applications and distributed data automation engines.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
+              Through <strong>Dangling Dice Studios L.L.C.</strong>, I published an AI calculator application to the Google Play Store using Flutter, Dart, Riverpod, SQLite, and the Google Gemini API. Simultaneously, I architected a distributed Data-as-a-Service (DaaS) web extraction system utilizing Node.js, Playwright, Redis, BullMQ, and MongoDB. In March 2027, I will continue my academic journey by pursuing a <strong>Master of Science in Information Technology with a concentration in Data Analytics</strong> at SNHU.
+            </p>
+
+            <!-- Technical Skills Badges -->
+            <div class="skills-category-group">
+              <div class="skills-category-title">Programming Languages</div>
+              <div class="skill-pills">
+                <span class="skill-pill">Java 17</span>
+                <span class="skill-pill">C++17</span>
+                <span class="skill-pill">Python 3.10+</span>
+                <span class="skill-pill">Dart</span>
+                <span class="skill-pill">JavaScript / TypeScript</span>
+                <span class="skill-pill">SQL</span>
+                <span class="skill-pill">HTML5 / CSS3</span>
+              </div>
+
+              <div class="skills-category-title">Frameworks & Technologies</div>
+              <div class="skill-pills">
+                <span class="skill-pill">Spring Boot 3</span>
+                <span class="skill-pill">Flutter</span>
+                <span class="skill-pill">Node.js</span>
+                <span class="skill-pill">Express</span>
+                <span class="skill-pill">Playwright</span>
+                <span class="skill-pill">BullMQ / Redis</span>
+                <span class="skill-pill">JUnit 5 / Mockito</span>
+              </div>
+
+              <div class="skills-category-title">Databases & Architecture</div>
+              <div class="skill-pills">
+                <span class="skill-pill">MongoDB (NoSQL)</span>
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">SQLite</span>
+                <span class="skill-pill">Compound Indexing</span>
+                <span class="skill-pill">Aggregation Pipelines</span>
+                <span class="skill-pill">RESTful Microservices</span>
+                <span class="skill-pill">Graph Theory (DAGs)</span>
+              </div>
+
+              <div class="skills-category-title">Certifications & Planned Credentials</div>
+              <div class="skill-pills">
+                <span class="skill-pill" style="border-color: var(--primary); color: var(--primary);">AWS Certified Solutions Architect (Planned)</span>
+                <span class="skill-pill" style="border-color: var(--secondary); color: var(--secondary);">Google Associate Android Developer (Planned)</span>
+                <span class="skill-pill" style="border-color: var(--accent-green); color: var(--accent-green);">MS in IT — Data Analytics (March 2027)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">
+        <strong>CS 499 Computer Science Capstone Final Project</strong> · Southern New Hampshire University
+      </p>
+      <p class="footer-sub">
+        Designed & Engineered by Jacob Allen Yancey · © 2026 Dangling Dice Studios L.L.C. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Client Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

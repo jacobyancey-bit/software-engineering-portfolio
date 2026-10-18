@@ -1,0 +1,37 @@
+# Build & binary artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+bin/
+obj/
+x64/
+Debug/
+Release/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.suo
+*.user
+.vs/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+env/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
