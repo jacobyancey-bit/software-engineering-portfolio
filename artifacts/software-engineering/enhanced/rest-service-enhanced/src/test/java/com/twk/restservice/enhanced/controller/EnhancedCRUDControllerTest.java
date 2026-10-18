@@ -47,7 +47,7 @@ public class EnhancedCRUDControllerTest {
 
     @BeforeEach
     public void setup() {
-        objectMapper = new ObjectMapper();
+        objectMapper = new ObjectMapper().findAndRegisterModules();
         mockMvc = MockMvcBuilders.standaloneSetup(customerController)
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .build();
