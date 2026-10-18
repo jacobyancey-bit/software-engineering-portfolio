@@ -450,11 +450,11 @@
 
               <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">3. Technical Enhancements & Feedback Remediations</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
-                <li><strong>Decoupled Layered Architecture:</strong> Migrated from a monolithic class into Spring Boot MVC tiers separating <code>EnhancedCRUDController</code>, <code>EnhancedCRUDService</code> interface, and <code>Customer</code> domain entities.</li>
-                <li><strong>Declarative Perimeter Validation (Remediating Code Review Feedback):</strong> Applied Jakarta Bean Validation annotations (<code>@Valid</code>, <code>@NotBlank</code>, <code>@Size</code>, <code>@Email</code>) directly to controller entry points, rejecting malformed customer payloads with structured HTTP 400 Bad Request responses before service execution.</li>
-                <li><strong>Duplicate ID & Missing ID State Protection (Remediating 3-1 Journal Feedback):</strong> Engineered <code>DuplicateResourceException</code> (mapped to HTTP 409 Conflict) to prevent overwriting existing entity IDs during creation, while enforcing strict existence guards across read, update, and delete routines (throwing <code>ResourceNotFoundException</code> mapped to HTTP 404 Not Found).</li>
+                <li><strong>Decoupled Layered Architecture:</strong> Migrated from a monolithic class into Spring Boot MVC tiers separating <code>EnhancedCRUDController</code>, <code>EnhancedCRUDService</code> interface, and <code>Customer</code> domain entities (<strong>Milestone Two Score: 100 / 100</strong>).</li>
+                <li><strong>Declarative Perimeter Validation & Null/Blank Guards:</strong> Applied Jakarta Bean Validation annotations (<code>@Valid</code>, <code>@NotBlank</code>, <code>@Size</code>, <code>@Email</code>) directly to controller entry points, rejecting malformed customer payloads (including blank IDs and names) with structured HTTP 400 Bad Request responses before service execution. Additionally implemented defensive null/blank checks in <code>EnhancedCRUDServiceImpl.createCustomer()</code>.</li>
+                <li><strong>Duplicate ID & Missing ID State Protection:</strong> Engineered <code>DuplicateResourceException</code> (mapped to HTTP 409 Conflict) to prevent overwriting existing entity IDs during creation, while enforcing strict existence guards across read, update, and delete routines (throwing <code>ResourceNotFoundException</code> mapped to HTTP 404 Not Found).</li>
                 <li><strong>Centralized Fault Management:</strong> Engineered <code>GlobalExceptionHandler</code> using <code>@RestControllerAdvice</code>, systematically translating domain exceptions and validation binding failures into structured RFC 7807 JSON error responses (HTTP 400, 404, 409, 500).</li>
-                <li><strong>Comprehensive Automated Test Suites (Remediating 3-1 Journal Feedback):</strong> Built <code>EnhancedCRUDControllerTest.java</code> (11 Mockito & MockMvc tests) and <code>EnhancedCRUDServiceTest.java</code> (8 JUnit 5 tests) providing complete automated test coverage for: (1) create, (2) read all/by-ID, (3) update, (4) delete, (5) missing IDs, (6) duplicate IDs, and (7) invalid customer data.</li>
+                <li><strong>Deep Automated Test Coverage (21 Total Tests):</strong> Built <code>EnhancedCRUDControllerTest.java</code> (12 MockMvc / Mockito integration tests) and <code>EnhancedCRUDServiceTest.java</code> (9 JUnit 5 service unit tests) providing full automated test coverage for: (1) create, (2) read all/by-ID, (3) update, (4) delete, (5) missing IDs, (6) duplicate IDs, (7) blank ID rejection, (8) null ID defensive guard, and (9) invalid customer data (email shape, blank name).</li>
               </ul>
 
               <div class="callout callout-success">
@@ -919,9 +919,10 @@ public class EnhancedCRUDControllerTest {
 
               <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements & Feedback Remediations</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
-                <li><strong>Custom Dynamic Hash Table:</strong> Implemented <code>EnhancedHashTable</code> using the bitwise <code>djb2</code> hash function and separate chaining linked buckets. Monitored load factor ($\alpha = \frac{N}{\text{buckets}}$) and automated dynamic rehashing whenever $\alpha > 0.75$, doubling capacity and redistributing entries to preserve $O(1)$ average-case latency.</li>
-                <li><strong>Empirical 3-Way Benchmarking (Remediating Code Review Feedback):</strong> Built <code>runBenchmarkSuite()</code> directly comparing lookup latency across <code>std::vector</code>, standard library <code>std::unordered_map</code>, and the custom <code>EnhancedHashTable</code> on 5,000 records.</li>
+                <li><strong>Custom Dynamic Hash Table (Milestone Three Score: 40 / 40):</strong> Implemented <code>EnhancedHashTable</code> using the bitwise <code>djb2</code> hash function and separate chaining linked buckets. Monitored load factor ($\alpha = \frac{N}{\text{buckets}}$) and automated dynamic rehashing whenever $\alpha > 0.75$, doubling capacity and redistributing entries to preserve $O(1)$ average-case latency.</li>
+                <li><strong>Empirical 3-Way Benchmarking (Compiler Warning-Free):</strong> Built <code>runBenchmarkSuite()</code> directly comparing lookup latency across <code>std::vector</code>, standard library <code>std::unordered_map</code>, and the custom <code>EnhancedHashTable</code> on 5,000 records. All benchmark variables are consumed by correctness assertions, eliminating all compiler warnings.</li>
                 <li><strong>Rigorous Edge-Case Unit Suite:</strong> Built <code>runEdgeCaseTests()</code> asserting dynamic rehashing (Test A), safe missing-course <code>nullptr</code> retrieval (Test B), cycle reporting (Test C), and schedule non-uniqueness evaluation (Test D).</li>
+                <li><strong>Turnkey Evaluator Build Guide:</strong> Added <code>README.md</code> with single-command compile instructions for MSVC, GCC, and Clang, plus a double-clickable <code>run_benchmarks.bat</code> script.</li>
                 <li><strong>Graph Theory Nuance:</strong> Explicitly clarified that Kahn's algorithm *detects* cycles and non-unique parallel branches, rather than arbitrarily eliminating courses or claiming a single uniquely optimal schedule.</li>
               </ul>
 
@@ -1097,6 +1098,8 @@ void runEdgeCaseTests() {
               <h4 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Artifact Repository Files</h4>
               <ul style="line-height: 1.8; font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.5rem;">
                 <li><a href="artifacts/algorithms/narrative/CS499_Algorithms_Data_Structures_Narrative.md" target="_blank">CS499_Algorithms_Data_Structures_Narrative.md</a> (Written Enhancement Narrative)</li>
+                <li><a href="artifacts/algorithms/enhanced/README.md" target="_blank">README.md</a> (Compile & Run Guide: MSVC, GCC, Clang)</li>
+                <li><a href="artifacts/algorithms/enhanced/run_benchmarks.bat" target="_blank">run_benchmarks.bat</a> (Turnkey Windows Benchmark Launcher)</li>
                 <li><a href="artifacts/algorithms/enhanced/EnhancedHashTable.h" target="_blank">EnhancedHashTable.h</a> (DJB2 Hash Table with Dynamic Rehashing)</li>
                 <li><a href="artifacts/algorithms/enhanced/CourseGraph.h" target="_blank">CourseGraph.h</a> (Topological Sort Graph & Cycle Detector)</li>
                 <li><a href="artifacts/algorithms/enhanced/HashTable.cpp" target="_blank">HashTable.cpp</a> (Unit Tests & Empirical Benchmark Suite)</li>
@@ -1181,10 +1184,10 @@ void runEdgeCaseTests() {
 
               <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">2. Technical Enhancements & Feedback Remediations (Resolving 7.5/10 Rating)</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
-                <li><strong>NoSQL Operator Whitelisting (<code>_sanitize_query</code>):</strong> Recursively inspects incoming query dictionaries and restricts allowed operators strictly to <code>$eq</code>, <code>$in</code>, and <code>$regex</code>. Injections of unapproved operators (e.g., <code>$where</code>, <code>$gt</code>, <code>$ne</code>) immediately trigger a custom <code>SecurityError</code>, resolving the critical insight that URL-encoding URI credentials does not sanitize query documents.</li>
+                <li><strong>Fully Recursive NoSQL Operator Whitelisting (Milestone Four Score: 40 / 40):</strong> Engineered <code>_sanitize_query</code> and <code>_check_operators_recursive</code> to inspect queries at all depths — top-level keys (e.g., <code>$where</code>), nested dicts (e.g., <code>$gt</code>, <code>$ne</code>), and list-wrapped operators (e.g., inside <code>$or</code> / <code>$and</code>). Only <code>$eq</code>, <code>$in</code>, and <code>$regex</code> are permitted; unapproved operators immediately raise <code>SecurityError</code>.</li>
                 <li><strong>Strict Fail-Fast Credential Isolation:</strong> Eliminated all hardcoded passwords and unauthenticated fallback connections. Missing environment variables (<code>AAC_MONGO_USER</code>, <code>AAC_MONGO_PASS</code>) immediately raise a <code>ValueError</code>, and connectivity is verified via an authenticated administrative ping.</li>
-                <li><strong>Bulk Mutation Operational Guardrails:</strong> Required an explicit <code>multi=True</code> flag for multi-document operations and rejected empty query filters (<code>{}</code>) to prevent accidental collection-wide deletions.</li>
-                <li><strong>Compound Indexing & Empirical Profiling:</strong> Created <code>idx_animal_type_breed</code> and built <code>test_database_enhancements.py</code> running <code>.explain("executionStats")</code> to verify <code>IXSCAN</code> query planner selection.</li>
+                <li><strong>Bulk Mutation Operational Guardrails (Resolving 6-1 Journal Feedback):</strong> Required an explicit <code>multi=True</code> flag for bulk operations and rejected empty query filters (<code>{}</code>) across both <code>update()</code> and <code>delete()</code> to prevent accidental mass database corruption.</li>
+                <li><strong>Mock-Isolated & Empirical Test Suite (10 Passed Tests):</strong> Built <code>test_database_enhancements.py</code> utilizing <code>unittest.mock</code> for 10 instant tests covering fail-fast configs, injection vectors at all nesting levels, empty filter guards, and backward-compatible aliases, alongside live <code>.explain("executionStats")</code> verifying compound index (<code>IXSCAN</code>) selection.</li>
               </ul>
 
               <div class="callout callout-success">
@@ -1315,39 +1318,45 @@ class AnimalShelterDAO:
                 <div class="code-scroll-pane">
 <pre id="code-db-tests-content"><code class="language-python">import os
 import unittest
-from crudmodule import AnimalShelter, SecurityError
+from unittest.mock import MagicMock, patch
+from Enhanced_CRUD_Python_Module import AnimalShelterDAO, AnimalShelter, SecurityError
 
-class TestDatabaseEnhancements(unittest.TestCase):
+class TestSecurityAndValidation(unittest.TestCase):
+    """Mock-isolated test suite: verifies security logic without live MongoDB."""
 
-    @classmethod
-    def setUpClass(cls):
-        os.environ["AAC_MONGO_USER"] = "aacuser"
-        os.environ["AAC_MONGO_PASS"] = "aacpassword"
-        cls.dao = AnimalShelter()
-        cls.dao.collection.create_index([("animal_type", 1), ("breed", 1)], name="idx_animal_type_breed")
+    def setUp(self):
+        with patch("Enhanced_CRUD_Python_Module.MongoClient") as mock_cls:
+            mock_client = MagicMock()
+            mock_cls.return_value = mock_client
+            mock_client.admin.command.return_value = {"ok": 1}
+            os.environ["AAC_MONGO_USER"] = "testuser"
+            os.environ["AAC_MONGO_PASS"] = "testpass"
+            self.dao = AnimalShelterDAO()
+            self.dao.collection = MagicMock()
 
-    def test_01_index_utilization_explain_plan(self):
-        """Verifies high-frequency queries utilize compound index (IXSCAN) over full scan (COLLSCAN)."""
-        query = {"animal_type": "Dog", "breed": "Labrador Retriever"}
-        explain_plan = self.dao.collection.find(query).explain("executionStats")
-        winning_plan = explain_plan["queryPlanner"]["winningPlan"]
-        stage = winning_plan.get("stage")
-        if stage == "FETCH":
-            stage = winning_plan.get("inputStage", {}).get("stage")
-
-        self.assertEqual(stage, "IXSCAN", f"Expected index scan (IXSCAN), got: {stage}")
-
-    def test_02_nosql_injection_sanitization_blocking(self):
-        """Verifies unapproved NoSQL operators ($gt) trigger SecurityError."""
-        malicious_query = {"age_upon_outcome_in_weeks": {"$gt": 52}}
-        with self.assertRaises(SecurityError):
-            self.dao.read(malicious_query)
-
-    def test_03_fail_fast_missing_credentials(self):
-        """Verifies missing credentials raise ValueError immediately."""
-        os.environ.pop("AAC_MONGO_PASS", None)
+    def test_01_fail_fast_missing_user(self):
+        os.environ.pop("AAC_MONGO_USER", None)
         with self.assertRaises(ValueError):
-            AnimalShelter()</code></pre>
+            AnimalShelterDAO()
+
+    def test_03_sanitizer_blocks_nested_operator(self):
+        with self.assertRaises(SecurityError):
+            self.dao._sanitize_query({"age": {"$gt": 52}})
+
+    def test_04_sanitizer_blocks_top_level_operator(self):
+        with self.assertRaises(SecurityError):
+            self.dao._sanitize_query({"$where": "sleep(5000)"})
+
+    def test_05_sanitizer_blocks_deeply_nested_operator(self):
+        with self.assertRaises(SecurityError):
+            self.dao._sanitize_query({"$or": [{"age": {"$gt": 5}}]})
+
+    def test_08_empty_update_filter_rejected(self):
+        with self.assertRaises(ValueError):
+            self.dao.update({}, {"name": "Updated"})
+
+    def test_10_alias_compatibility(self):
+        self.assertIs(AnimalShelter, AnimalShelterDAO)</code></pre>
                 </div>
               </div>
             </div>

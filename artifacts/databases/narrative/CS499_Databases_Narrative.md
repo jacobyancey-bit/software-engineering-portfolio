@@ -35,9 +35,12 @@ I selected this artifact for my ePortfolio because enterprise database engineeri
 
 ---
 
-## 3. Technical Enhancements & Code Review Retrospective
+## 3. Technical Enhancements & Course Feedback Retrospective
 
-In direct response to Milestone One feedback (specifically addressing the 7.5/10 rating in the Databases Enhancements criterion), the database layer was completely re-architected.
+> **5-2 Milestone Four Score: 40 / 40 (A)** · **6-1 Journal Score: 13.43 / 15 (A-)**  
+> Instructor praised the fail-fast environment credentials, quote_plus URL encoding, and the compound index design. Remaining feedback noted: *"The sanitizer also misses top-level and deeper nested operators... Empty update filters remain possible. Reject empty update filters... The test file imports classes/modules under different names."* All items were systematically remediated as detailed below.
+
+In direct response to Milestone One feedback, **5-2 Milestone Four**, and **6-1 Journal Feedback**, the database layer was completely re-architected.
 
 ### A. Safer Failure Behavior & Strict Fail-Fast Initialization
 *Instructor Feedback Addressed:* The initial code review video showed password-like fallback values and attempted alternate, unauthenticated fallback connections.
@@ -52,35 +55,42 @@ In direct response to Milestone One feedback (specifically addressing the 7.5/10
   Any failure raises a `RuntimeError` immediately rather than silently degrading security.
 
 ### B. Distinguishing URI Credential Encoding from Query Document Sanitization
-*Instructor Feedback Addressed:* The code review noted: *"URL-encoding credentials does not sanitize MongoDB query documents."*
+*Instructor Feedback Addressed:* The code review noted: *"URL-encoding credentials does not sanitize MongoDB query documents."* Subsequent 5-1 and 6-1 feedback noted: *"The sanitizer also misses top-level and deeper nested operators."*
 *Remediation Applied:*
 - **URI Parameter Encoding:** Applied `urllib.parse.quote_plus()` exclusively for safely parsing special characters within user passwords during URI construction (`mongodb://user:pass@host:port/`).
-- **Recursive Query Document Sanitization (`_sanitize_query`):** Engineered a separate, dedicated sanitization engine to protect MongoDB query documents:
-  - Traverses nested dictionary structures and verifies that any key beginning with `$` is restricted strictly to an approved whitelist:
+- **Fully Recursive Query Document Sanitization (`_sanitize_query` & `_check_operators_recursive`):** Engineered a separate, dedicated recursive engine to inspect query documents at all nesting levels:
+  - **Top-Level Keys:** Catches top-level injection like `{"$where": "sleep(5000)"}` or `{"$expr": "..."}`.
+  - **Nested Dictionary Values:** Catches nested injection like `{"age": {"$gt": 52}}` or `{"type": {"$ne": "Dog"}}`.
+  - **List-Wrapped Values:** Recursively walks list elements, catching injection inside logical operators like `{"$or": [{"age": {"$gt": 5}}]}`.
+  - Restricts any key beginning with `$` strictly to an approved whitelist:
     ```python
     ALLOWED_OPERATORS = {"$eq", "$in", "$regex"}
     ```
-  - If an unapproved operator is detected (e.g., `{"$where": "..."}`, `{"$gt": ""}`, `{"$ne": ""}`, `{"$expr": "..."}`), the module raises a custom `SecurityError` and aborts query execution before the payload reaches the MongoDB engine.
+  - If an unapproved operator is detected, raises custom `SecurityError` and aborts execution before the payload reaches the MongoDB engine.
 
 ### C. Operational Guardrails on Bulk Mutations
-*Instructor Feedback Addressed:* The code review analysis needed closer attention to the risks of bulk update and delete operations.
+*Instructor Feedback Addressed:* Bulk update and delete operations needed operational guardrails. 6-1 feedback noted: *"Empty update filters remain possible. Reject empty update filters."*
 *Remediation Applied:*
-- **Single-Document Default:** Both `update()` and `delete()` default strictly to single-document mutations (`update_one`, `delete_one`). Multi-document updates (`update_many`) or deletes (`delete_many`) require passing `multi=True` explicitly.
-- **Unconstrained Query Prohibition:** Delete operations reject empty query payloads (`{}`), raising a `ValueError` to prevent accidental database-wide erasure.
+- **Single-Document Default:** Both `update()` and `delete()` default strictly to single-document mutations (`update_one`, `delete_one`). Multi-document operations require passing `multi=True` explicitly.
+- **Empty Filter Rejection (Both Update and Delete):** Both `update()` and `delete()` reject empty query payloads (`{}`), raising a `ValueError("Unconstrained update/delete query prohibited to prevent mass data corruption.")`.
 - **Automated `$set` Encapsulation:** Update operations automatically encapsulate raw dictionaries in `$set`, preventing callers from inadvertently overwriting entire documents.
 
-### D. Compound Indexing & Empirical Profiling (`test_database_enhancements.py`)
-*Instructor Feedback Addressed:* The code review plan needed automated tests confirming index utilization and access control.
+### D. Compound Indexing & Mock-Isolated Automated Test Suite (`test_database_enhancements.py`)
+*Instructor Feedback Addressed:* Reconcile import/module names and verify sanitization without requiring a live database.
 *Remediation Applied:*
-- **Compound Index Optimization:** Created compound B-tree index on high-frequency filter attributes:
-  ```python
-  self.collection.create_index([("animal_type", 1), ("breed", 1)], name="idx_animal_type_breed")
-  ```
-- **Automated Unittest Profiling Suite (`test_database_enhancements.py`):**
-  - Programmatically executes `.explain("executionStats")` on queries targeting `animal_type` and `breed`, asserting that the query planner selected `IXSCAN` over `COLLSCAN`.
-  - Asserts that unapproved operators (`$gt`) raise `SecurityError`.
-  - Asserts that unsetting environment variables triggers `ValueError`.
-  - Asserts that empty delete queries (`{}`) trigger `ValueError`.
+- **Compound Index Optimization:** Created compound B-tree index on high-frequency filter attributes (`animal_type` + `breed`).
+- **10-Test Mock-Isolated Test Suite:** Structured `test_database_enhancements.py` with `unittest.mock` so security and validation tests run instantaneously without infrastructure:
+  1. `test_01_fail_fast_missing_user`: Asserts `ValueError` when user credential missing.
+  2. `test_02_fail_fast_missing_password`: Asserts `ValueError` when password missing.
+  3. `test_03_sanitizer_blocks_nested_operator`: Asserts `SecurityError` on `{"age": {"$gt": 52}}`.
+  4. `test_04_sanitizer_blocks_top_level_operator`: Asserts `SecurityError` on `{"$where": "sleep(5000)"}`.
+  5. `test_05_sanitizer_blocks_deeply_nested_operator`: Asserts `SecurityError` on `{"$or": [{"age": {"$gt": 5}}]}`.
+  6. `test_06_sanitizer_blocks_ne_operator`: Asserts `SecurityError` on `{"animal_type": {"$ne": "Dog"}}`.
+  7. `test_07_sanitizer_allows_whitelisted_operators`: Asserts `$eq`, `$in`, `$regex` pass cleanly.
+  8. `test_08_empty_update_filter_rejected`: Asserts `ValueError` when `update({}, ...)` called.
+  9. `test_09_empty_delete_filter_rejected`: Asserts `ValueError` when `delete({})` called.
+  10. `test_10_alias_compatibility`: Verifies `AnimalShelter` alias resolves to `AnimalShelterDAO`.
+- **Live Integration Profiling:** Gracefully executed when live MongoDB is detected, confirming `IXSCAN` over `COLLSCAN` via `.explain("executionStats")`.
 
 ---
 

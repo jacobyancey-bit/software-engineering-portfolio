@@ -119,13 +119,53 @@ Refactoring the database access layer reinforced the necessity of defense-in-dep
 
 ---
 
-## 4. Career Vision, Industry Realities & Future Trajectory
+## 4. Computer Science Trends & Emerging Technologies
 
-Founding **Dangling Dice Studios L.L.C.** and releasing production software to the market underscored that real-world software engineering is governed by performance, security, and user experience. 
+> *This section addresses the 5-1 Journal requirement: research two computer science trends and explain their significance, effects on the field and people, and relevance to career.*
 
-### Emerging Technologies Impact
-- **Edge AI & Local Inference:** Running quantized Large Language Models (LLMs) and transformer architectures on consumer hardware (via NPU and Vulkan backends) represents a monumental paradigm shift. Integrating local AI capabilities into mobile applications using Flutter and native C++ allows the delivery of private, offline-first contextual experiences without recurring API subscription overhead or privacy compromises.
-- **WebAssembly (Wasm) & System Runtimes:** The emergence of WebAssembly (Wasm) and the WebAssembly System Interface (WASI) enables near-native execution of C++ algorithms inside browser and edge sandboxes. This cross-platform portability opens unprecedented opportunities for compiling high-performance data transformation and graphics engines across mobile, desktop, and web environments.
+The computer science field is evolving at an accelerating pace driven by hardware democratization and software portability breakthroughs. Two trends stand out as transformative forces with direct relevance to my professional trajectory and the work demonstrated in this portfolio.
+
+---
+
+### Trend 1: Local Edge AI Inference & Small Language Models (SLMs)
+
+#### Technical Significance
+The dominant paradigm for AI deployment — routing every inference request through a remote cloud API — is being supplanted by a new model: running quantized neural networks directly on consumer devices. Advances in model compression techniques such as **GGUF 4-bit and 8-bit quantization** (used by the llama.cpp runtime), **Activation-aware Weight Quantization (AWQ)**, and **GPTQ** now compress large transformer architectures (originally requiring 32-bit float weights on multi-GPU clusters) into 3–8 GB model files that execute within 8–16 GB of consumer RAM. Hardware manufacturers have responded by embedding dedicated **Neural Processing Units (NPUs)** into mobile SoCs (Qualcomm Snapdragon 8 Gen 3, Apple Neural Engine, MediaTek Dimensity) and desktop CPUs (Intel Meteor Lake, AMD Ryzen AI), delivering sustained AI inference at 30–80 tokens-per-second without a network connection.
+
+Leading Small Language Models — including Meta's **LLaMA 3.1 8B**, Google's **Gemma 2 9B**, Microsoft's **Phi-3**, and Apple Intelligence's on-device models — demonstrate that capable, context-aware language reasoning no longer requires cloud infrastructure.
+
+#### Effects on the Field and People
+- **Privacy Revolution:** When AI computations execute locally, no prompt, document, query, or user behavior telemetry leaves the device. This eliminates the foundational privacy risk of cloud AI services — that sensitive medical, financial, or personal data must be transmitted to remote servers. For healthcare, legal, and enterprise sectors operating under HIPAA, GDPR, or CCPA constraints, local inference transforms AI from a compliance liability to a deployable capability.
+- **Democratization of Access:** Cloud AI pricing models (per-token API costs) create access barriers in low-income regions, offline environments, and developing nations with unreliable internet infrastructure. Local inference dissolves these economic and connectivity prerequisites, enabling equal AI access on commodity hardware. A student in a rural area with a mid-range Android device and no broadband connection can run the same language model as a developer in a metropolitan data center.
+- **Software Architecture Disruption:** Developers must now design for on-device inference pipelines — managing model loading, context window limitations, VRAM constraints, thermal throttling, and hardware-specific acceleration backends (Vulkan, Metal, CUDA, DirectML) — rather than simple REST API calls. This demands new expertise in model serving, quantization trade-offs, and edge runtime optimization.
+
+#### Relevance to My Career
+This trend is directly embodied in my commercial work at **Dangling Dice Studios L.L.C.**, where I engineered an AI calculator application deployed on the Google Play Store using **Flutter, Dart, SQLite, and the Google Gemini API**. The next evolutionary step — currently in active development — is migrating inference to an on-device model (via the `llama.cpp` C++ runtime exposed through Dart FFI bindings) to eliminate API subscription costs and enable full offline functionality. My C++ enhancement work in this portfolio — engineering cache-efficient data structures using RAII memory management and custom hash algorithms — directly translates to the performance-critical inference engine optimization skills required for on-device AI deployment.
+
+---
+
+### Trend 2: WebAssembly (Wasm) & Cross-Platform High-Performance Computing
+
+#### Technical Significance
+**WebAssembly (Wasm)** is a binary instruction format originally designed as a compilation target for web browsers. Its design goals — portable, sandboxed, near-native execution speed — have outgrown its original web context, evolving into a universal runtime for edge computing, serverless functions, plugin systems, and mobile platforms via the **WebAssembly System Interface (WASI)**.
+
+Modern toolchains allow C, C++, and Rust programs to be compiled directly to `.wasm` binaries using **Emscripten** (for web targets) or **wasi-sdk** (for WASI edge targets). The resulting binary executes at 80–95% of native C++ speed across any runtime host — browser JavaScript engines (V8, SpiderMonkey, JavaScriptCore), server-side runtimes (Wasmtime, WasmEdge, WAMR), mobile hosts (via Flutter Wasm plugins), and edge IoT deployments — without modification or recompilation.
+
+**Component Model (WASI Preview 2)** extends this further: it defines a capability-based interface system enabling Wasm modules compiled from different source languages (C++, Rust, Go, Python) to interoperate without a shared address space, creating secure, language-agnostic plugin architectures.
+
+#### Effects on the Field and People
+- **Dissolving Platform Fragmentation:** Historically, high-performance computation required native code: a physics simulation engine written in C++ had to be ported and compiled separately for Windows, macOS, Linux, iOS, and Android. WebAssembly fundamentally dissolves this fragmentation — a single `.wasm` binary runs identically across every platform. This enables software teams to maintain a single authoritative C++ or Rust implementation, dramatically reducing the maintenance burden and cross-platform testing matrix.
+- **Browser-Based Professional Tools:** Complex domain software — CAD applications (Autodesk's web tools), video editors (Adobe Premiere Web Beta), audio digital workstations, and scientific simulation environments — can now run inside standard web browsers without plugins, native installs, or cloud streaming. This brings professional-grade computational software to users in locked-down enterprise environments (Chromebooks, thin clients) and emerging markets where software licensing and hardware costs are prohibitive.
+- **Edge Computing Security:** The capability-based WASI security model — where a Wasm module can only access filesystem paths, network sockets, and system resources explicitly granted to it at launch — provides a hardware-enforced isolation model far stronger than traditional process permissions. This eliminates entire categories of container escape vulnerabilities and supply-chain attack surfaces, making Wasm a compelling candidate for hosting untrusted code in multi-tenant edge infrastructure.
+
+#### Relevance to My Career
+My C++ algorithms enhancement in this portfolio — the custom DJB2 hash table and Kahn's topological sort graph — is directly compilable to WebAssembly using `em++ -std=c++17 -O3 HashTable.cpp -o HashTable.wasm`. This means the same data structures powering the CS 300 course advising system could be embedded directly inside a Flutter web application, a Node.js backend, or a mobile plugin via Dart's FFI-to-Wasm bridge. As I scale **Dangling Dice Studios L.L.C.** and transition into graduate studies focusing on data analytics, WebAssembly provides the cross-platform computation layer enabling me to write algorithmic engines once in C++ and deploy them across mobile, desktop, and web targets simultaneously — a critical competitive advantage in cross-platform product development.
+
+---
+
+## 5. Career Vision, Industry Realities & Future Trajectory
+
+Founding **Dangling Dice Studios L.L.C.** and releasing production software to the market underscored that real-world software engineering is governed by performance, security, and user experience.
 
 ### Academic & Professional Next Steps
 Following the completion of my Bachelor of Science in Computer Science in January 2027:
@@ -135,7 +175,7 @@ Following the completion of my Bachelor of Science in Computer Science in Januar
 
 ---
 
-## 5. Summary Alignment Matrix
+## 6. Summary Alignment Matrix
 
 | Course Outcome | Artifact / Deliverable | Concrete Technical Evidence | Empirical / Security Impact |
 | :--- | :--- | :--- | :--- |
