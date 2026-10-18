@@ -35,10 +35,13 @@ Including this artifact in my professional ePortfolio provides concrete, quantif
 
 ## 3. Technical Enhancements & Course Feedback Retrospective
 
-> **4-2 Milestone Three Score: 40 / 40 (A)** · **4-1 Journal Score: 15 / 15 (A)**  
-> Instructor confirmed the custom hash table, dynamic rehashing, graph-based prerequisite handling, and built-in verification gave the artifact real technical substance. Remaining feedback: *"clean up the benchmark warnings and include a simple compile/run command in the final package."* Both items are addressed below.
+> **Category Two: Algorithms and Data Structures Criterion Score: 40 / 40 (A)** (Milestone Three)  
+> **Instructor Criterion Feedback:**  
+> *"You made a substantial algorithms enhancement to the course advising artifact. `EnhancedHashTable.h` implements a custom DJB2 hash table with separate chaining, load-factor tracking, and dynamic rehashing. `CourseGraph.h` models prerequisites with an adjacency list and uses Kahn's algorithm to produce a recommended sequence, detect cycles, and identify when a schedule is not unique. That is a real change from linear lookup and nested prerequisite searching.*  
+> *The verification built into `HashTable.cpp` is helpful. It compares vector lookup, the custom hash table, and `std::unordered_map`, then checks dynamic rehashing, missing-course lookup, cycle detection, and non-unique schedule detection. Those checks ran successfully here. The remaining polish is mostly engineering cleanup: the benchmark variables `res1`, `res2`, and `it` are unused after timing, which caused compiler warnings. Use the values in a small sink or assertion so the benchmark is less vulnerable to compiler optimization and compiles cleanly.*  
+> *Security is limited in scope, but your cycle detection does protect the tool from prerequisite loops that could otherwise create bad advising output or unstable traversal behavior. For the final ePortfolio, add a short README command for compiling and running the benchmark so the reviewer does not have to infer the build step."*
 
-In direct response to Milestone One code review feedback and 4-1/4-2 milestone feedback, the enhancement was expanded to incorporate multi-way benchmarking, rigorous edge-case testing, warning-free compilation, and a turnkey evaluator build guide.
+In direct response to this feedback, the C++ code, verification suite, and repository structure were refined as detailed below:
 
 ### A. Custom Dynamic Hash Table (`EnhancedHashTable.h`)
 - **DJB2 Hashing Algorithm:** Replaced linear vector traversal with the `djb2` hash function, known for its excellent uniform bit dispersion and low collision rates on alphanumeric keys (e.g., `"CS300"`, `"MATH240"`):
@@ -47,17 +50,24 @@ In direct response to Milestone One code review feedback and 4-1/4-2 milestone f
 - **Dynamic Resizing & Rehashing:** Monitored the load factor $\alpha = \frac{N}{\text{buckets}}$. When $\alpha > 0.75$, the hash table automatically doubles its bucket capacity ($2 \times \text{capacity}$) and rehashes all elements, preserving $O(1)$ average-case performance.
 
 ### B. Directed Graph & Topological Sort Semantics (`CourseGraph.h`)
-*Instructor Feedback Addressed:* The code review noted that topological sorting detects cycles but does not eliminate them or guarantee a uniquely optimal schedule.
-*Remediation Applied:*
-- **Cycle Detection vs. Cycle Elimination:** The implementation explicitly recognizes that in academic degree planning, a cycle is a fundamental curriculum flaw (e.g., $CS100 \to CS200 \to CS300 \to CS100$). An advising system must **detect and report** the cycle without crashing, rather than arbitrarily dropping courses to force an ordering. If processed vertices $< |V|$, Kahn's algorithm reports `hasCycle = true` and identifies the deadlocked courses.
-- **Schedule Non-Uniqueness Evaluation:** When multiple courses simultaneously have an in-degree of 0 (e.g., introductory Math and CS courses that can be taken in parallel), multiple valid topological orderings exist. The algorithm explicitly tracks `zeroDegreeQueue.size() > 1` and flags `isUniqueSchedule = false`, acknowledging that multiple valid completion pathways exist rather than claiming a single "uniquely optimal" schedule.
+- **Cycle Detection vs. Cycle Elimination:** In academic advising, circular dependencies represent structural curriculum deadlocks (e.g., $CS100 \to CS200 \to CS300 \to CS100$). Rather than arbitrarily pruning courses to force an ordering, Kahn's algorithm explicitly isolates the cycle and sets `hasCycle = true` with a list of deadlocked courses, protecting the tool from unstable traversal behavior or infinite loops.
+- **Schedule Non-Uniqueness Evaluation:** When parallel introductory courses have an in-degree of 0 simultaneously, multiple valid academic pathways exist. The algorithm tracks `zeroDegreeQueue.size() > 1` and flags `isUniqueSchedule = false`, acknowledging flexible scheduling rather than claiming an unrealistic single "uniquely optimal" schedule.
 
 ### C. Automated Benchmark & Edge-Case Unit Testing Suite (`HashTable.cpp`)
-*Instructor Feedback Addressed:* The initial review did not demonstrate benchmarks against `std::unordered_map` or tests for collision, rehashing, missing courses, and cycles. 4-1/4-2 feedback additionally required eliminating benchmark compiler warnings.
+*Instructor Feedback Addressed:* *"The benchmark variables `res1`, `res2`, and `it` are unused after timing, which caused compiler warnings. Use the values in a small sink or assertion so the benchmark is less vulnerable to compiler optimization and compiles cleanly."*
 *Remediation Applied:*
-1. **Automated Multi-Way Benchmark (`runBenchmarkSuite()`):** Built an automated benchmark comparing `std::vector`, `std::unordered_map`, and `EnhancedHashTable` on 5,000 records.
-2. **Benchmark Warnings Eliminated (Remediating 4-1 & 4-2 Feedback):** All three benchmark result variables (`res1`, `res2`, `it`) now immediately follow each timing block with a correctness `assert()` (e.g., `assert(res1 != nullptr && res1->courseId == targetId)`). This simultaneously verifies lookup correctness and consumes each variable, producing zero `-Wunused-variable` warnings across MSVC, GCC, and Clang.
-3. **Automated Unit Verification Suite (`runEdgeCaseTests()`):**
+1. **Benchmark Result Sink & Assertion Pattern:** In aggressive optimizing compilers (`-O2` / `-O3`), variables that are assigned but never read can trigger `-Wunused-variable` warnings or worse—the compiler's dead-code elimination (DCE) pass may optimize away the entire search routine, distorting microsecond benchmarks. To eliminate this vulnerability, each benchmark lookup result is immediately passed to a validation assertion sink:
+   ```cpp
+   // Verify result is valid (also prevents unused-variable warnings and compiler DCE)
+   assert(res1 != nullptr && res1->courseId == targetId);
+   assert(res2 != nullptr && res2->courseId == targetId);
+   assert(it != stlMap.end() && it->first == targetId);
+   ```
+   This guarantees that:
+   - The compiler must execute the search in full (eliminating DCE optimization distortion).
+   - Lookup correctness is actively verified during the benchmark.
+   - All three variables are consumed, compiling with **zero warnings** under MSVC `/W4`, GCC `-Wall`, and Clang.
+2. **Automated Unit Verification Suite (`runEdgeCaseTests()`):**
    - **Test A (Collision & Dynamic Rehashing):** Forces collisions in a tiny table (capacity 3) and verifies bucket expansion (`bucketCount() > 3`) when crossing α > 0.75.
    - **Test B (Missing-Course Safety):** Confirms non-crashing, safe `nullptr` returns when searching for non-existent course keys (`search("NON_EXISTENT_999")`).
    - **Test C (Cycle Detection):** Injects a circular loop ($CS100 → CS200 → CS300 → CS100$) and asserts `hasCycle == true` and `cyclicCourses.size() > 0`.
@@ -120,7 +130,9 @@ The automated benchmark suite (`runBenchmarkSuite()`) executed lookup iterations
 ### Outcome 5: Security Mindset & Defensive Coding
 > *Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources.*
 
-- **Realization:** Addressed structural Denial-of-Service and stack exhaustion risks by implementing topological cycle detection. Unhandled circular dependencies create infinite recursion deadlocks; Kahn's algorithm isolates cycles defensively. Load factor thresholds prevent algorithmic complexity degradation attacks from hash collision clustering.
+- **Realization:** While security in a course advising tool is naturally bounded in scope, defensive coding was systematically embedded to protect system stability and data integrity:
+  - **Prerequisite Loop Isolation & Traversal Stability:** Unhandled circular dependencies create infinite recursion loops, corrupt advising recommendations, or exhaust the call stack. Kahn's algorithm proactively intercepts and reports cycles (`hasCycle = true`), safeguarding the advising engine from unstable traversal behavior and malformed academic degree plans.
+  - **Algorithmic Complexity Degradation Defense:** Unbounded hash collisions can be exploited to force worst-case $O(N)$ lookup degradation (algorithmic complexity attack). Implementing dynamic rehashing with load-factor monitoring ($\alpha \le 0.75$) guarantees uniform bucket distribution and prevents performance degradation.
 - **Status:** **Met**.
 
 ---
