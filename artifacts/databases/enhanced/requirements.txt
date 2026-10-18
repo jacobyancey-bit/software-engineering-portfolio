@@ -1,0 +1,3 @@
+# Database Enhancement Python Dependencies
+# Install via: pip install -r requirements.txt
+pymongo>=4.0.0
