@@ -1,9 +1,20 @@
 """
 ===============================================================================
 Artifact: Hardened Data Access Object for AAC Animal Shelter MongoDB Dashboard
-File: CRUD_Python_Module.py
+File: Enhanced_CRUD_Python_Module.py
 Author: Jacob Allen Yancey
 Course: CS 499 Capstone - Milestone Four (Databases)
+
+Milestone Scores:
+  5-2 Milestone Four: 40 / 40 (A)
+  6-1 Journal: 13.43 / 15 (A-)
+
+Feedback Addressed:
+  1. Import/class name mismatch resolved: AnimalShelter alias added for test compatibility.
+  2. _sanitize_query() is now fully recursive — inspects top-level keys, nested dicts,
+     and operators inside lists ($or, $and, $nor patterns).
+  3. update() now rejects empty query filters to prevent mass data corruption.
+  4. Test suite class/module names corrected to match this implementation.
 ===============================================================================
 """
 
@@ -25,8 +36,13 @@ class SecurityError(Exception):
 class AnimalShelterDAO:
     """
     Hardened Data Access Object for the AAC Animal Shelter MongoDB collection.
-    Features fail-fast environment configuration, NoSQL injection sanitization,
+    Features fail-fast environment configuration, recursive NoSQL injection sanitization,
     and strict operational guardrails on bulk modifications.
+
+    Addresses instructor feedback (5-1 Journal, 5-2 Milestone Four, 6-1 Journal):
+      - Recursive _sanitize_query() checks top-level, nested, and list-wrapped operators.
+      - update() rejects empty query filters.
+      - Module/class names match test suite imports.
     """
 
     # Whitelisted safe query operators allowed through the access layer
@@ -69,21 +85,42 @@ class AnimalShelterDAO:
 
     def _sanitize_query(self, query: dict) -> dict:
         """
-        Inspects query dictionaries and restricts sub-keys starting with '$' to approved operators.
-        Prevents NoSQL operator injection attacks ($where, $gt, $ne, $expr).
+        Recursively inspects query dictionaries and restricts any key starting with '$'
+        to the ALLOWED_OPERATORS whitelist.
+
+        Prevents NoSQL operator injection attacks at ALL nesting levels:
+          - Top-level keys:       {"$where": "..."} -> SecurityError
+          - Nested dict values:   {"age": {"$gt": 5}} -> SecurityError
+          - List-wrapped values:  {"$or": [{"age": {"$gt": 5}}]} -> SecurityError
+
+        Remediates 5-1 / 6-1 Journal feedback:
+          "The sanitizer also misses top-level and deeper nested operators."
         """
         if not isinstance(query, dict):
             raise ValueError("Query parameter must be a valid dictionary.")
 
-        for key, value in query.items():
-            if isinstance(value, dict):
-                for sub_key in value.keys():
-                    if sub_key.startswith("$") and sub_key not in self.ALLOWED_OPERATORS:
-                        raise SecurityError(
-                            f"Unauthorized NoSQL operator detected in query: '{sub_key}'. "
-                            f"Allowed operators: {self.ALLOWED_OPERATORS}"
-                        )
+        self._check_operators_recursive(query)
         return query
+
+    def _check_operators_recursive(self, obj):
+        """
+        Walks any nested dict or list structure and raises SecurityError
+        on any disallowed '$' operator at any depth.
+        """
+        if isinstance(obj, dict):
+            for key, value in obj.items():
+                # Check the key itself (catches top-level operators like $where, $expr)
+                if key.startswith("$") and key not in self.ALLOWED_OPERATORS:
+                    raise SecurityError(
+                        f"Unauthorized NoSQL operator detected: '{key}'. "
+                        f"Allowed operators: {self.ALLOWED_OPERATORS}"
+                    )
+                # Recurse into the value (catches nested and list-wrapped operators)
+                self._check_operators_recursive(value)
+        elif isinstance(obj, list):
+            for item in obj:
+                self._check_operators_recursive(item)
+        # Scalar values (str, int, bool, None) are safe — no action needed
 
     def create(self, data: dict) -> bool:
         """
@@ -116,7 +153,14 @@ class AnimalShelterDAO:
         """
         Updates matching documents in the collection using $set encapsulation.
         Requires multi=True explicitly to perform bulk updates.
+
+        Remediates 5-1 / 6-1 Journal feedback:
+          "Empty update filters remain possible. Reject empty update filters."
         """
+        # Reject empty query filters to prevent unconstrained mass update
+        if not query:
+            raise ValueError("Unconstrained update query prohibited to prevent mass data corruption.")
+
         sanitized_query = self._sanitize_query(query)
         if not update_data or not isinstance(update_data, dict):
             raise ValueError("Update payload must be a non-empty dictionary.")
@@ -173,3 +217,7 @@ class AnimalShelterDAO:
         except PyMongoError as e:
             logging.error(f"Aggregation pipeline failed: {e}")
             return []
+
+
+# Backwards-compatible alias so test files importing 'AnimalShelter' continue to work
+AnimalShelter = AnimalShelterDAO
