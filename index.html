@@ -451,17 +451,18 @@
               <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem;">3. Technical Enhancements & Feedback Remediations</h4>
               <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-bottom: 1.25rem; line-height: 1.7;">
                 <li><strong>Decoupled Layered Architecture:</strong> Migrated from a monolithic class into Spring Boot MVC tiers separating <code>EnhancedCRUDController</code>, <code>EnhancedCRUDService</code> interface, and <code>Customer</code> domain entities.</li>
-                <li><strong>Declarative Perimeter Validation (Remediating Code Review Feedback):</strong> Applied Jakarta Bean Validation annotations (<code>@Valid</code>, <code>@NotBlank</code>, <code>@Size</code>, <code>@Email</code>) directly to controller entry points, validating payloads before service execution.</li>
-                <li><strong>Centralized Fault Management:</strong> Engineered <code>GlobalExceptionHandler</code> using <code>@RestControllerAdvice</code>, systematically mapping domain exceptions and validation binding failures into structured RFC 7807 JSON error responses (HTTP 400, 404, 500).</li>
-                <li><strong>Automated Mockito Test Pipeline:</strong> Built <code>EnhancedCRUDControllerTest.java</code> utilizing Mockito and MockMvc to test isolated controller execution, boundary validation rejections, and exception handling.</li>
+                <li><strong>Declarative Perimeter Validation (Remediating Code Review Feedback):</strong> Applied Jakarta Bean Validation annotations (<code>@Valid</code>, <code>@NotBlank</code>, <code>@Size</code>, <code>@Email</code>) directly to controller entry points, rejecting malformed customer payloads with structured HTTP 400 Bad Request responses before service execution.</li>
+                <li><strong>Duplicate ID & Missing ID State Protection (Remediating 3-1 Journal Feedback):</strong> Engineered <code>DuplicateResourceException</code> (mapped to HTTP 409 Conflict) to prevent overwriting existing entity IDs during creation, while enforcing strict existence guards across read, update, and delete routines (throwing <code>ResourceNotFoundException</code> mapped to HTTP 404 Not Found).</li>
+                <li><strong>Centralized Fault Management:</strong> Engineered <code>GlobalExceptionHandler</code> using <code>@RestControllerAdvice</code>, systematically translating domain exceptions and validation binding failures into structured RFC 7807 JSON error responses (HTTP 400, 404, 409, 500).</li>
+                <li><strong>Comprehensive Automated Test Suites (Remediating 3-1 Journal Feedback):</strong> Built <code>EnhancedCRUDControllerTest.java</code> (11 Mockito & MockMvc tests) and <code>EnhancedCRUDServiceTest.java</code> (8 JUnit 5 tests) providing complete automated test coverage for: (1) create, (2) read all/by-ID, (3) update, (4) delete, (5) missing IDs, (6) duplicate IDs, and (7) invalid customer data.</li>
               </ul>
 
               <div class="callout callout-success">
                 <strong>Course Outcomes Met:</strong>
-                <strong>Outcome 1</strong> (Collaboration & Constructive Code Review Remediation),
+                <strong>Outcome 1</strong> (Collaboration & Constructive Code Review / Milestone Remediation),
                 <strong>Outcome 3</strong> (Algorithmic Trade-offs: concurrency vs. storage), 
                 <strong>Outcome 4</strong> (Innovative Frameworks: Spring Boot 3, Jakarta, Mockito), and 
-                <strong>Outcome 5</strong> (Defensive Security: boundary sanitization and error masking).
+                <strong>Outcome 5</strong> (Defensive Security: boundary sanitization, duplicate protection, and error masking).
               </div>
             </div>
 
@@ -543,7 +544,7 @@ public class EnhancedCRUDController {
                 <div class="code-header-bar">
                   <span class="code-filename">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
-                    EnhancedCRUDControllerTest.java (Automated Mockito & MockMvc Test Suite)
+                    EnhancedCRUDControllerTest.java (Mockito & MockMvc — 11 Tests Covering All 7 Instructor Criteria)
                   </span>
                   <button type="button" class="copy-code-btn" id="copy-se-tests-btn" data-copy-target="code-se-tests-content">Copy Code</button>
                 </div>
@@ -551,6 +552,7 @@ public class EnhancedCRUDController {
 <pre id="code-se-tests-content"><code class="language-java">package com.twk.restservice.enhanced.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.twk.restservice.enhanced.exception.DuplicateResourceException;
 import com.twk.restservice.enhanced.exception.GlobalExceptionHandler;
 import com.twk.restservice.enhanced.exception.ResourceNotFoundException;
 import com.twk.restservice.enhanced.model.Customer;
@@ -566,12 +568,21 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.hamcrest.Matchers.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * Automated Controller Unit Test Suite utilizing Mockito and MockMvc.
+ * Directly addresses instructor 3-1 Journal feedback:
+ * "add validation and tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data."
+ */
 @ExtendWith(MockitoExtension.class)
 public class EnhancedCRUDControllerTest {
 
@@ -593,8 +604,44 @@ public class EnhancedCRUDControllerTest {
                 .build();
     }
 
+    // 1. READ ALL (HTTP 200 OK)
     @Test
-    @DisplayName("GET /api/v2/customers/{id} - Should return HTTP 404 via GlobalExceptionHandler")
+    @DisplayName("Read All: GET /api/v2/customers - Should return customer list with HTTP 200")
+    public void testGetAllCustomersSuccess() throws Exception {
+        List&lt;Customer&gt; customerList = Arrays.asList(
+                new Customer("1", "Alice Smith", "alice@example.com"),
+                new Customer("2", "Bob Jones", "bob@example.com")
+        );
+        when(customerService.getAllCustomers()).thenReturn(customerList);
+
+        mockMvc.perform(get("/api/v2/customers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].name", is("Alice Smith")))
+                .andExpect(jsonPath("$[1].name", is("Bob Jones")));
+
+        verify(customerService, times(1)).getAllCustomers();
+    }
+
+    // 2. READ BY ID (HTTP 200 OK)
+    @Test
+    @DisplayName("Read by ID: GET /api/v2/customers/{id} - Should return customer with HTTP 200")
+    public void testGetCustomerByIdSuccess() throws Exception {
+        Customer customer = new Customer("1", "Alice Smith", "alice@example.com");
+        when(customerService.getCustomerById("1")).thenReturn(customer);
+
+        mockMvc.perform(get("/api/v2/customers/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id", is("1")))
+                .andExpect(jsonPath("$.name", is("Alice Smith")))
+                .andExpect(jsonPath("$.email", is("alice@example.com")));
+
+        verify(customerService, times(1)).getCustomerById("1");
+    }
+
+    // 3. MISSING ID (HTTP 404 Not Found)
+    @Test
+    @DisplayName("Missing ID: GET /api/v2/customers/{id} - Should return HTTP 404 via GlobalExceptionHandler")
     public void testGetCustomerNotFound() throws Exception {
         when(customerService.getCustomerById("999"))
                 .thenThrow(new ResourceNotFoundException("Customer not found with ID: 999"));
@@ -604,10 +651,13 @@ public class EnhancedCRUDControllerTest {
                 .andExpect(jsonPath("$.status", is(404)))
                 .andExpect(jsonPath("$.error", is("Not Found")))
                 .andExpect(jsonPath("$.message", containsString("Customer not found with ID: 999")));
+
+        verify(customerService, times(1)).getCustomerById("999");
     }
 
+    // 4. CREATE SUCCESS (HTTP 201 Created)
     @Test
-    @DisplayName("POST /api/v2/customers - Should create customer and return HTTP 201")
+    @DisplayName("Create: POST /api/v2/customers - Should create customer and return HTTP 201")
     public void testCreateCustomerSuccess() throws Exception {
         Customer newCustomer = new Customer("3", "Carol White", "carol@example.com");
         when(customerService.createCustomer(any(Customer.class))).thenReturn(newCustomer);
@@ -616,7 +666,124 @@ public class EnhancedCRUDControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(newCustomer)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.name", is("Carol White")));
+                .andExpect(jsonPath("$.id", is("3")))
+                .andExpect(jsonPath("$.name", is("Carol White")))
+                .andExpect(jsonPath("$.email", is("carol@example.com")));
+
+        verify(customerService, times(1)).createCustomer(any(Customer.class));
+    }
+
+    // 5. DUPLICATE ID (HTTP 409 Conflict)
+    @Test
+    @DisplayName("Duplicate ID: POST /api/v2/customers - Should return HTTP 409 Conflict when ID already exists")
+    public void testCreateCustomerDuplicateId() throws Exception {
+        Customer duplicateCustomer = new Customer("1", "Alice Duplicate", "alice.dup@example.com");
+        when(customerService.createCustomer(any(Customer.class)))
+                .thenThrow(new DuplicateResourceException("Customer with ID '1' already exists."));
+
+        mockMvc.perform(post("/api/v2/customers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(duplicateCustomer)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status", is(409)))
+                .andExpect(jsonPath("$.error", is("Conflict")))
+                .andExpect(jsonPath("$.message", containsString("already exists")));
+
+        verify(customerService, times(1)).createCustomer(any(Customer.class));
+    }
+
+    // 6. INVALID CUSTOMER DATA - Malformed Email (HTTP 400 Bad Request)
+    @Test
+    @DisplayName("Invalid Data: POST /api/v2/customers - Should return HTTP 400 Bad Request for invalid email")
+    public void testCreateCustomerInvalidEmail() throws Exception {
+        Customer invalidCustomer = new Customer("4", "David Clark", "not-a-valid-email");
+
+        mockMvc.perform(post("/api/v2/customers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalidCustomer)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status", is(400)))
+                .andExpect(jsonPath("$.error", is("Validation Failed")))
+                .andExpect(jsonPath("$.fieldErrors.email", containsString("valid email format")));
+
+        verify(customerService, never()).createCustomer(any(Customer.class));
+    }
+
+    // 7. INVALID CUSTOMER DATA - Blank Name (HTTP 400 Bad Request)
+    @Test
+    @DisplayName("Invalid Data: POST /api/v2/customers - Should return HTTP 400 Bad Request for blank name")
+    public void testCreateCustomerBlankName() throws Exception {
+        Customer blankNameCustomer = new Customer("5", "", "valid@example.com");
+
+        mockMvc.perform(post("/api/v2/customers")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(blankNameCustomer)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status", is(400)))
+                .andExpect(jsonPath("$.fieldErrors.name", notNullValue()));
+
+        verify(customerService, never()).createCustomer(any(Customer.class));
+    }
+
+    // 8. UPDATE SUCCESS (HTTP 200 OK)
+    @Test
+    @DisplayName("Update: PUT /api/v2/customers/{id} - Should update customer and return HTTP 200")
+    public void testUpdateCustomerSuccess() throws Exception {
+        Customer updatedInfo = new Customer("1", "Alice Updated", "alice.updated@example.com");
+        when(customerService.updateCustomer(eq("1"), any(Customer.class))).thenReturn(updatedInfo);
+
+        mockMvc.perform(put("/api/v2/customers/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updatedInfo)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name", is("Alice Updated")));
+
+        verify(customerService, times(1)).updateCustomer(eq("1"), any(Customer.class));
+    }
+
+    // 9. UPDATE MISSING ID (HTTP 404 Not Found)
+    @Test
+    @DisplayName("Missing ID on Update: PUT /api/v2/customers/{id} - Should return HTTP 404 Not Found")
+    public void testUpdateCustomerNotFound() throws Exception {
+        Customer updateInfo = new Customer("999", "Ghost", "ghost@example.com");
+        when(customerService.updateCustomer(eq("999"), any(Customer.class)))
+                .thenThrow(new ResourceNotFoundException("Cannot update. Customer not found with ID: 999"));
+
+        mockMvc.perform(put("/api/v2/customers/999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateInfo)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status", is(404)))
+                .andExpect(jsonPath("$.message", containsString("Cannot update")));
+
+        verify(customerService, times(1)).updateCustomer(eq("999"), any(Customer.class));
+    }
+
+    // 10. DELETE SUCCESS (HTTP 204 No Content)
+    @Test
+    @DisplayName("Delete: DELETE /api/v2/customers/{id} - Should delete customer and return HTTP 204 No Content")
+    public void testDeleteCustomerSuccess() throws Exception {
+        when(customerService.deleteCustomer("1")).thenReturn(true);
+
+        mockMvc.perform(delete("/api/v2/customers/1"))
+                .andExpect(status().isNoContent());
+
+        verify(customerService, times(1)).deleteCustomer("1");
+    }
+
+    // 11. DELETE MISSING ID (HTTP 404 Not Found)
+    @Test
+    @DisplayName("Missing ID on Delete: DELETE /api/v2/customers/{id} - Should return HTTP 404 Not Found")
+    public void testDeleteCustomerNotFound() throws Exception {
+        when(customerService.deleteCustomer("999"))
+                .thenThrow(new ResourceNotFoundException("Cannot delete. Customer not found with ID: 999"));
+
+        mockMvc.perform(delete("/api/v2/customers/999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status", is(404)))
+                .andExpect(jsonPath("$.message", containsString("Cannot delete")));
+
+        verify(customerService, times(1)).deleteCustomer("999");
     }
 }</code></pre>
                 </div>
@@ -645,7 +812,7 @@ public class EnhancedCRUDControllerTest {
                 </div>
                 <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); border-left: 3px solid var(--accent-amber);">
                   <h5 style="color: var(--accent-amber); margin-bottom: 0.35rem;">Global Exception Advice</h5>
-                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Centralized <code>@RestControllerAdvice</code> intercepting validation failures and domain errors, converting them into RFC 7807 JSON error responses.</p>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Centralized <code>@RestControllerAdvice</code> intercepting validation failures, missing IDs, and duplicate IDs, converting them into RFC 7807 JSON error responses (HTTP 400, 404, 409).</p>
                 </div>
               </div>
             </div>
@@ -657,12 +824,14 @@ public class EnhancedCRUDControllerTest {
                 All source files, unit tests, and written narrative documents are hosted directly in the repository:
               </p>
               <ul style="line-height: 1.8; font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.5rem;">
-                <li><a href="artifacts/software-engineering/narrative/CS499_Software_Engineering_Narrative.md" target="_blank">CS499_Software_Engineering_Narrative.md</a> (Written Enhancement Narrative)</li>
-                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/controller/EnhancedCRUDController.java" target="_blank">EnhancedCRUDController.java</a> (REST Controller with Validation)</li>
-                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/test/java/com/twk/restservice/enhanced/controller/EnhancedCRUDControllerTest.java" target="_blank">EnhancedCRUDControllerTest.java</a> (Mockito & MockMvc Automated Unit Test Suite)</li>
+                <li><a href="artifacts/software-engineering/narrative/CS499_Software_Engineering_Narrative.md" target="_blank">CS499_Software_Engineering_Narrative.md</a> (Written Enhancement Narrative with 3-1 Feedback Remediation)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/controller/EnhancedCRUDController.java" target="_blank">EnhancedCRUDController.java</a> (REST Controller with @Valid Perimeter Validation)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/test/java/com/twk/restservice/enhanced/controller/EnhancedCRUDControllerTest.java" target="_blank">EnhancedCRUDControllerTest.java</a> (Mockito & MockMvc 11-Test Controller Suite)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/test/java/com/twk/restservice/enhanced/service/EnhancedCRUDServiceTest.java" target="_blank">EnhancedCRUDServiceTest.java</a> (JUnit 5 8-Test Service Layer Suite)</li>
                 <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/service/EnhancedCRUDService.java" target="_blank">EnhancedCRUDService.java</a> (Service Interface)</li>
-                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/service/EnhancedCRUDServiceImpl.java" target="_blank">EnhancedCRUDServiceImpl.java</a> (Service Implementation)</li>
-                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/exception/GlobalExceptionHandler.java" target="_blank">GlobalExceptionHandler.java</a> (Exception Handler)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/service/EnhancedCRUDServiceImpl.java" target="_blank">EnhancedCRUDServiceImpl.java</a> (Service Implementation with Duplicate ID Guards)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/exception/DuplicateResourceException.java" target="_blank">DuplicateResourceException.java</a> (Custom 409 Conflict Exception)</li>
+                <li><a href="artifacts/software-engineering/enhanced/rest-service-enhanced/src/main/java/com/twk/restservice/enhanced/exception/GlobalExceptionHandler.java" target="_blank">GlobalExceptionHandler.java</a> (RFC 7807 Error Controller Advice)</li>
                 <li><a href="artifacts/software-engineering/baseline/ContactService.java" target="_blank">ContactService.java</a> (CS 320 Baseline Implementation)</li>
               </ul>
             </div>

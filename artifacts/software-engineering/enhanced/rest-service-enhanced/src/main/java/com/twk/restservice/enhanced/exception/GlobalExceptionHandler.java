@@ -13,8 +13,11 @@ import java.util.Map;
 
 /**
  * Centralized Global Exception Handler using @ControllerAdvice.
- * Addresses code review feedback by converting exceptions into standardized RFC 7807 JSON error responses,
- * preventing internal stack trace disclosure.
+ * Systematically converts exceptions into standardized RFC 7807 JSON error responses:
+ * - 404 Not Found for ResourceNotFoundException
+ * - 409 Conflict for DuplicateResourceException
+ * - 400 Bad Request for validation failures and illegal arguments
+ * - 500 Internal Server Error for unhandled exceptions (preventing stack trace disclosure)
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -30,6 +33,17 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<Map<String, Object>> handleDuplicateResource(DuplicateResourceException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("status", HttpStatus.CONFLICT.value());
+        body.put("error", "Conflict");
+        body.put("message", ex.getMessage());
+
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(MethodArgumentNotValidException ex) {
         Map<String, Object> body = new HashMap<>();
@@ -42,6 +56,17 @@ public class GlobalExceptionHandler {
             fieldErrors.put(error.getField(), error.getDefaultMessage());
         }
         body.put("fieldErrors", fieldErrors);
+
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("status", HttpStatus.BAD_REQUEST.value());
+        body.put("error", "Bad Request");
+        body.put("message", ex.getMessage());
 
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }

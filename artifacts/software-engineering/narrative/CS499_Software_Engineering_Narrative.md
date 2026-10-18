@@ -41,9 +41,9 @@ Modern enterprise software engineering requires far more than basic algorithmic 
 
 ---
 
-## 3. Technical Enhancements & Code Review Retrospective
+## 3. Technical Enhancements & Course Feedback Retrospective
 
-In direct response to Milestone One code review feedback, the enhancement was expanded to ensure that every architectural claim made during the review is fully realized in the codebase.
+In direct response to Milestone One code review feedback and subsequent **3-1 Journal Instructor Feedback** (*"add validation and tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data"*), the enhancement was systematically deepened across the model, service, controller, and automated test layers.
 
 ### A. Layered Architecture & Separation of Concerns
 The monolithic classes were refactored into distinct architectural tiers:
@@ -51,32 +51,48 @@ The monolithic classes were refactored into distinct architectural tiers:
 2. **Service Abstraction (`EnhancedCRUDService.java` & `EnhancedCRUDServiceImpl.java`):** Formal interface defining the business contract, decoupled from the underlying storage mechanism. State is managed via a thread-safe `ConcurrentHashMap` designed for high-concurrency access.
 3. **Domain Model (`Customer.java`):** Encapsulates customer attributes (`id`, `name`, `email`, `createdAt`), enforcing immutability patterns and timestamp initialization upon creation.
 
-### B. Declarative Validation & DTO Pattern (Addressing Feedback)
-*Instructor Feedback Addressed:* The initial code review noted that claimed validation was not visibly present on `@RequestBody Customer` or path variables.
+### B. Declarative Validation & DTO Pattern (Remediating Feedback on Invalid Data)
+*Instructor Feedback Addressed:* Explicitly validate invalid customer data and boundary parameters.
 *Remediation Applied:*
 - **Payload Constraints in `Customer.java`:** Added explicit boundary validation annotations:
-  - `@NotBlank` and `@Size(min = 1, max = 10)` on `id`
-  - `@NotBlank` and `@Size(min = 2, max = 50)` on `name`
-  - `@NotBlank` and `@Email` on `email`
-- **Controller Boundary Enforcement:** Added `@Valid` to `@RequestBody @Valid Customer customer` in both `createCustomer` and `updateCustomer` endpoints, alongside `@Validated` and `@Size(max = 10)` on path variables.
+  - `@NotBlank` and `@Size(min = 1, max = 10, message = "ID must not exceed 10 characters")` on `id`
+  - `@NotBlank` and `@Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")` on `name`
+  - `@NotBlank` and `@Email(message = "Customer email must be a valid email format")` on `email`
+- **Controller Boundary Enforcement:** Added `@Valid` to `@RequestBody @Valid Customer customer` in both `createCustomer` and `updateCustomer` endpoints, alongside `@Validated` and `@Size(max = 10)` on ID path variables.
 
-### C. Centralized Exception Handling (`GlobalExceptionHandler.java`)
-*Instructor Feedback Addressed:* The code review presentation did not demonstrate the exception handler or validation error handling.
+### C. Centralized Exception Handling & Duplicate ID Protection
+*Instructor Feedback Addressed:* Add handling and testing for missing IDs and duplicate IDs.
 *Remediation Applied:*
-- **Centralized `@ControllerAdvice`:** Catches all domain and servlet exceptions across controller endpoints.
-- **Validation Failure Mapping:** Implemented `handleValidationExceptions(MethodArgumentNotValidException ex)` to capture field-level binding failures and return HTTP `400 Bad Request` with an explicit `fieldErrors` map.
-- **Resource Not Found Mapping:** Intercepts `ResourceNotFoundException`, mapping it directly to HTTP `404 Not Found`.
-- **Information Disclosure Mitigation:** Generic unexpected errors are caught by `handleGlobalException(Exception ex)`, returning HTTP `500` with a sanitized message that shields internal stack traces.
+- **Duplicate Resource Protection:** Implemented `DuplicateResourceException` thrown by `EnhancedCRUDServiceImpl.createCustomer()` when attempting to insert a customer ID that already exists. Mapped to **HTTP 409 Conflict** in `GlobalExceptionHandler.java`.
+- **Missing ID Handling:** Implemented `ResourceNotFoundException` thrown on read, update, or delete when the target customer ID is not present. Mapped to **HTTP 404 Not Found** in `GlobalExceptionHandler.java`.
+- **Validation Failure Mapping:** Handled `MethodArgumentNotValidException` to intercept validation rejections (blank name, invalid email, oversized fields), returning **HTTP 400 Bad Request** with a detailed `fieldErrors` map.
 
-### D. Automated Unit & Integration Testing Pipeline (`EnhancedCRUDControllerTest.java`)
-*Instructor Feedback Addressed:* The initial recording did not demonstrate unit tests or mock verification.
+### D. Deep Automated Test Coverage (Addressing 3-1 Feedback Across All 7 Scenarios)
+*Instructor Feedback Addressed:* Deepen verification with tests for create, read, update, delete, missing IDs, duplicate IDs, and invalid customer data.
 *Remediation Applied:*
-- Constructed a standalone test suite utilizing JUnit 5, Mockito, and `MockMvc`:
-  - `testGetAllCustomersSuccess`: Verifies HTTP `200 OK` and JSON list serialization.
-  - `testGetCustomerByIdSuccess`: Verifies single entity retrieval.
-  - `testGetCustomerNotFound`: Verifies that querying non-existent IDs triggers `ResourceNotFoundException` and returns HTTP `404 Not Found` with structured error JSON.
-  - `testCreateCustomerSuccess`: Verifies HTTP `201 Created` upon valid payload submission.
-  - `testUpdateCustomerSuccess` and `testDeleteCustomerSuccess`: Asserts HTTP `200` and `204 No Content` mutations.
+Constructed two automated test suites:
+1. **Service Unit Test Suite (`EnhancedCRUDServiceTest.java`):**
+   - `testGetAllCustomers`: Verifies reading all customers.
+   - `testGetCustomerByIdSuccess`: Verifies reading a single customer by ID.
+   - `testGetCustomerByIdMissingIdThrowsException`: Verifies `ResourceNotFoundException` on missing read ID.
+   - `testCreateCustomerSuccess`: Verifies creating a unique customer.
+   - `testCreateCustomerDuplicateIdThrowsException`: Verifies `DuplicateResourceException` on duplicate ID creation.
+   - `testUpdateCustomerSuccess`: Verifies updating customer details.
+   - `testUpdateCustomerMissingIdThrowsException`: Verifies `ResourceNotFoundException` on missing update ID.
+   - `testDeleteCustomerSuccess`: Verifies deleting an existing customer.
+   - `testDeleteCustomerMissingIdThrowsException`: Verifies `ResourceNotFoundException` on missing delete ID.
+2. **Controller Integration & Mock Test Suite (`EnhancedCRUDControllerTest.java`):**
+   - Read All (HTTP 200 OK)
+   - Read by ID (HTTP 200 OK)
+   - Missing ID (HTTP 404 Not Found via `GlobalExceptionHandler`)
+   - Create Success (HTTP 201 Created)
+   - Duplicate ID Rejection (HTTP 409 Conflict)
+   - Invalid Customer Data - Malformed Email (HTTP 400 Bad Request)
+   - Invalid Customer Data - Blank Name (HTTP 400 Bad Request)
+   - Update Success (HTTP 200 OK)
+   - Update Missing ID (HTTP 404 Not Found)
+   - Delete Success (HTTP 204 No Content)
+   - Delete Missing ID (HTTP 404 Not Found)
 
 ---
 
@@ -85,7 +101,7 @@ The monolithic classes were refactored into distinct architectural tiers:
 ### Outcome 1: Collaborative Environments & Organizational Decision-Making
 > *Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science.*
 
-- **Realization:** By establishing formal interface boundaries (`EnhancedCRUDService`), frontend mobile developers and backend engineers can work concurrently against standardized API contracts. Receiving constructive code review feedback and systematically refactoring controller validation and exception models demonstrates professional responsiveness to team quality standards.
+- **Realization:** By establishing formal interface boundaries (`EnhancedCRUDService`), frontend mobile developers and backend engineers can work concurrently against standardized API contracts. Receiving constructive code review feedback and systematically refactoring controller validation, duplicate ID handling, and exception models demonstrates professional responsiveness to team quality standards.
 - **Status:** **Met**.
 
 ### Outcome 3: Algorithmic Principles & Design Trade-offs
@@ -103,7 +119,7 @@ The monolithic classes were refactored into distinct architectural tiers:
 ### Outcome 5: Security Mindset & Defensive Architecture
 > *Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources.*
 
-- **Realization:** Fortified the application boundary against malicious or malformed payloads by enforcing strict input validation on all controller entry points. Standardized exception handling prevents stack trace leakage to external consumers, mitigating information disclosure vulnerabilities.
+- **Realization:** Fortified the application boundary against malicious or malformed payloads by enforcing strict input validation on all controller entry points. Standardized exception handling prevents stack trace leakage to external consumers, mitigating information disclosure vulnerabilities. Enforced duplicate ID rejection to protect data integrity against state overwrite exploits.
 - **Status:** **Met**.
 
 ---
@@ -116,7 +132,7 @@ Refactoring this artifact provided deep practical insight into enterprise modern
 ### Challenges Encountered & Solutions
 - **Challenge: Decoupling API Validation from Business State Logic:**  
   *Issue:* In monolithic systems, validation often becomes tangled with data storage logic, leading to duplicated checks or inconsistent error messages.  
-  *Solution:* Established clear architectural boundaries where incoming request objects are validated declaratively at the controller boundary using Bean Validation, while service interfaces enforce domain-level business constraints.
+  *Solution:* Established clear architectural boundaries where incoming request objects are validated declaratively at the controller boundary using Bean Validation, while service interfaces enforce domain-level business constraints (such as duplicate ID detection).
 - **Challenge: Preventing Information Leakage via Stack Traces:**  
   *Issue:* Default Spring Boot error responses can expose internal class paths and stack traces to external callers, posing a security risk.  
   *Solution:* Implemented `@RestControllerAdvice` with custom error response structures that sanitize error outputs, delivering actionable feedback to legitimate API clients while concealing internal infrastructure details.

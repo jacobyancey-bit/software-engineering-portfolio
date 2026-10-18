@@ -1,6 +1,7 @@
 package com.twk.restservice.enhanced.service;
 
 import com.twk.restservice.enhanced.model.Customer;
+import com.twk.restservice.enhanced.exception.DuplicateResourceException;
 import com.twk.restservice.enhanced.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -9,6 +10,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Enhanced Service Implementation with thread-safe ConcurrentHashMap storage.
+ * Enforces business logic validation including duplicate ID prevention and missing ID handling.
+ */
 @Service
 public class EnhancedCRUDServiceImpl implements EnhancedCRUDService {
 
@@ -26,6 +31,9 @@ public class EnhancedCRUDServiceImpl implements EnhancedCRUDService {
 
     @Override
     public Customer getCustomerById(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("Customer ID parameter must not be empty.");
+        }
         Customer customer = customerMap.get(id);
         if (customer == null) {
             throw new ResourceNotFoundException("Customer not found with ID: " + id);
@@ -35,13 +43,19 @@ public class EnhancedCRUDServiceImpl implements EnhancedCRUDService {
 
     @Override
     public Customer createCustomer(Customer customer) {
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer object must not be null.");
+        }
+        if (customerMap.containsKey(customer.getId())) {
+            throw new DuplicateResourceException("Customer with ID '" + customer.getId() + "' already exists.");
+        }
         customerMap.put(customer.getId(), customer);
         return customer;
     }
 
     @Override
     public Customer updateCustomer(String id, Customer customer) {
-        if (!customerMap.containsKey(id)) {
+        if (id == null || !customerMap.containsKey(id)) {
             throw new ResourceNotFoundException("Cannot update. Customer not found with ID: " + id);
         }
         customer.setId(id);
@@ -51,7 +65,7 @@ public class EnhancedCRUDServiceImpl implements EnhancedCRUDService {
 
     @Override
     public boolean deleteCustomer(String id) {
-        if (!customerMap.containsKey(id)) {
+        if (id == null || !customerMap.containsKey(id)) {
             throw new ResourceNotFoundException("Cannot delete. Customer not found with ID: " + id);
         }
         customerMap.remove(id);
