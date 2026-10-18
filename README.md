@@ -12,7 +12,7 @@
 **Degree:** Bachelor of Science in Computer Science (Graduation: January 2027)  
 **Specialization:** Mobile Application Engineering, High-Performance Systems & Distributed Data Platforms  
 **Professional Role:** Founder & Lead Software Engineer, Dangling Dice Studios L.L.C.  
-**Live ePortfolio Website:** [https://danglingdice.github.io/cs499-eportfolio/](https://danglingdice.github.io/cs499-eportfolio/) *(Configurable upon GitHub Pages activation)*  
+**Live ePortfolio Website:** [https://jacobyancey-bit.github.io/CS_499_capstone.io/](https://jacobyancey-bit.github.io/CS_499_capstone.io/)  
 
 ---
 
